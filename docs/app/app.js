@@ -61,7 +61,8 @@
   // ========== App State ==========
   function loadPersistedState() {
     const fallback = {
-      fontSize: 'large',
+      fontSize: 'normal',
+      fontDefaultV2: true,
       playbackRate: 1,
       played: {},        // { [epId]: { done: bool, pos: sec, dur: sec, updatedAt: ms, podcastId: string } }
       seen: {},          // { [podcastId]: unixSec }
@@ -72,13 +73,19 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return fallback;
       const parsed = JSON.parse(raw);
-      return {
+      const merged = {
         ...fallback,
         ...parsed,
         played: parsed.played || {},
         seen: parsed.seen || {},
         sortByPodcast: parsed.sortByPodcast || {}
       };
+      // Reset old v1.0.0 default ('large') to new default ('normal') once on upgrade
+      if (!parsed.fontDefaultV2) {
+        merged.fontSize = 'normal';
+        merged.fontDefaultV2 = true;
+      }
+      return merged;
     } catch {
       return fallback;
     }
@@ -940,14 +947,34 @@
 
   // ========== Audio Playback & State Sync ==========
   function notifyAndroidPlayback(isPlaying) {
-    if (window.AndroidBridge && typeof window.AndroidBridge.onPlaybackStateChanged === 'function') {
-      const title = currentTrack?.episode?.title || '台語好聲電台';
-      const show = getPodcastById(currentTrack?.podcastId)?.name || '台語好聲電台';
-      try {
+    if (!window.AndroidBridge) return;
+    const podcast = getPodcastById(currentTrack?.podcastId);
+    const title = currentTrack?.episode?.title || '台語好聲電台';
+    const show = podcast?.name || '台語好聲電台';
+    const artwork = podcast?.artworkUrl || '';
+    const posMs = Math.max(0, Math.floor((el.audio.currentTime || 0) * 1000));
+    const durSec = Number.isFinite(el.audio.duration) && el.audio.duration > 0
+      ? el.audio.duration
+      : (currentTrack?.episode?.durationSec || 0);
+    const durMs = Math.max(0, Math.floor(durSec * 1000));
+    const rate = Number(el.audio.playbackRate || state.playbackRate || 1);
+
+    try {
+      if (typeof window.AndroidBridge.updateMediaState === 'function') {
+        window.AndroidBridge.updateMediaState(
+          Boolean(isPlaying),
+          title,
+          show,
+          artwork,
+          posMs,
+          durMs,
+          rate
+        );
+      } else if (typeof window.AndroidBridge.onPlaybackStateChanged === 'function') {
         window.AndroidBridge.onPlaybackStateChanged(Boolean(isPlaying), title, show);
-      } catch {
-        // ignore
       }
+    } catch {
+      // ignore
     }
   }
 
@@ -1132,10 +1159,18 @@
     el.audio.currentTime = Math.max(0, Math.min(dur, el.audio.currentTime + deltaSec));
     updateTimeDisplay();
     savePlaybackProgress(false);
+    notifyAndroidPlayback(!el.audio.paused && !el.audio.ended);
   }
 
-  function playAdjacentEpisode(step) {
+  async function playAdjacentEpisode(step) {
     if (!currentTrack) return;
+    if (!episodesCache.has(currentTrack.podcastId)) {
+      try {
+        await loadEpisodesForPodcast(currentTrack.podcastId, false);
+      } catch {
+        return;
+      }
+    }
     const list = getFilteredSortedEpisodes(currentTrack.podcastId);
     const all = list.length ? list : (episodesCache.get(currentTrack.podcastId) || []);
     if (!all.length) return;
@@ -1231,15 +1266,22 @@
   }
 
   // ========== Font Size & Playback Rate ==========
-  function applyFontSize(size) {
-    const valid = ['normal', 'large', 'xlarge'].includes(size) ? size : 'large';
+  function applyFontSize(size, announce = false) {
+    const valid = ['normal', 'large', 'xlarge'].includes(size) ? size : 'normal';
     state.fontSize = valid;
     saveState();
+    const root = document.documentElement;
+    root.classList.remove('font-normal', 'font-large', 'font-xlarge');
+    root.classList.add(`font-${valid}`);
     document.body.classList.remove('font-normal', 'font-large', 'font-xlarge');
     document.body.classList.add(`font-${valid}`);
     document.querySelectorAll('.font-btn').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.size === valid);
     });
+    if (announce) {
+      const labels = { normal: '標準', large: '大字', xlarge: '特大' };
+      showToast(`字體已切換為：${labels[valid]}`);
+    }
   }
 
   function applyPlaybackRate(rate) {
@@ -1250,13 +1292,16 @@
     Array.from(el.speedGroup.querySelectorAll('.pill-opt')).forEach((btn) => {
       btn.classList.toggle('active', Number(btn.dataset.rate) === num);
     });
+    if (currentTrack) {
+      notifyAndroidPlayback(!el.audio.paused && !el.audio.ended);
+    }
   }
 
   // ========== Event Listeners ==========
   function bindEvents() {
     // Font switcher
     document.querySelectorAll('.font-btn').forEach((btn) => {
-      btn.addEventListener('click', () => applyFontSize(btn.dataset.size));
+      btn.addEventListener('click', () => applyFontSize(btn.dataset.size, true));
     });
 
     // Brand click -> Home
@@ -1469,6 +1514,7 @@
       if (dur > 0) {
         el.audio.currentTime = (Number(el.seekSlider.value) / 1000) * dur;
         savePlaybackProgress(false);
+        notifyAndroidPlayback(!el.audio.paused && !el.audio.ended);
       }
       isSeeking = false;
     });
@@ -1491,6 +1537,7 @@
       }
       pendingSeekSec = 0;
       updateTimeDisplay();
+      notifyAndroidPlayback(!el.audio.paused && !el.audio.ended);
     });
 
     el.audio.addEventListener('waiting', () => {
@@ -1557,12 +1604,53 @@
       }
       return 'exit';
     };
+
+    // Android Quick Settings / Lock Screen / Bluetooth media controls
+    window.__onAndroidMediaAction = (action, value) => {
+      if (!currentTrack) return;
+      switch (action) {
+        case 'play':
+          el.audio.play().catch(() => {});
+          break;
+        case 'pause':
+          el.audio.pause();
+          break;
+        case 'toggle':
+          if (el.audio.paused) el.audio.play().catch(() => {});
+          else el.audio.pause();
+          break;
+        case 'prev':
+          playAdjacentEpisode(-1);
+          break;
+        case 'next':
+          playAdjacentEpisode(1);
+          break;
+        case 'rewind':
+          seekBy(-15);
+          break;
+        case 'forward':
+          seekBy(30);
+          break;
+        case 'seek': {
+          const sec = Number(value);
+          if (Number.isFinite(sec) && sec >= 0) {
+            el.audio.currentTime = sec;
+            updateTimeDisplay();
+            savePlaybackProgress(false);
+            notifyAndroidPlayback(!el.audio.paused && !el.audio.ended);
+          }
+          break;
+        }
+        default:
+          break;
+      }
+    };
   }
 
   // ========== Boot ==========
   function init() {
     if (isAndroidApp && el.linkFamilyHub) {
-      el.linkFamilyHub.parentElement.innerHTML = '台語好聲電台 Android 版 v1.0.0';
+      el.linkFamilyHub.parentElement.innerHTML = '台語好聲電台 Android 版 v1.1.0';
     }
     applyFontSize(state.fontSize);
     applyPlaybackRate(state.playbackRate);

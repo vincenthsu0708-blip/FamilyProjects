@@ -1,7 +1,9 @@
 package com.familyprojects.taigipodcast
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -14,7 +16,10 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.webkit.WebViewAssetLoader
 import androidx.webkit.WebViewClientCompat
 import org.json.JSONObject
@@ -34,11 +39,14 @@ class MainActivity : AppCompatActivity() {
     companion object {
         private const val ASSET_HOST = "appassets.androidplatform.net"
         private const val START_URL = "https://$ASSET_HOST/assets/www/index.html"
+        private const val REQ_POST_NOTIFICATIONS = 1001
     }
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        requestNotificationPermissionIfNeeded()
 
         val assetLoader = WebViewAssetLoader.Builder()
             .setDomain(ASSET_HOST)
@@ -48,6 +56,7 @@ class MainActivity : AppCompatActivity() {
         webView = WebView(this).apply {
             setBackgroundColor(0xFFF8F3EA.toInt())
             overScrollMode = View.OVER_SCROLL_NEVER
+            isHorizontalScrollBarEnabled = false
         }
 
         webView.settings.apply {
@@ -55,6 +64,8 @@ class MainActivity : AppCompatActivity() {
             domStorageEnabled = true
             mediaPlaybackRequiresUserGesture = false
             mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
+            useWideViewPort = true
+            loadWithOverviewMode = true
             allowFileAccess = false
             allowContentAccess = false
             builtInZoomControls = false
@@ -90,6 +101,26 @@ class MainActivity : AppCompatActivity() {
         webView.addJavascriptInterface(AndroidBridge(), "AndroidBridge")
         setContentView(webView)
 
+        // Respect system status bar & navigation bar insets on Android 15 (e.g. Samsung S24+ One UI 7)
+        ViewCompat.setOnApplyWindowInsetsListener(webView) { view, insets ->
+            val sysBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            view.setPadding(sysBars.left, sysBars.top, sysBars.right, sysBars.bottom)
+            insets
+        }
+
+        // Route Quick Settings / Lock Screen / Bluetooth media controls straight to WebView JS
+        AudioKeepAliveService.mediaActionListener = { action, seekSec ->
+            val safeAction = JSONObject.quote(action)
+            runOnUiThread {
+                if (!isDestroyed) {
+                    webView.evaluateJavascript(
+                        "window.__onAndroidMediaAction && window.__onAndroidMediaAction($safeAction, $seekSec);",
+                        null
+                    )
+                }
+            }
+        }
+
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 webView.evaluateJavascript(
@@ -109,8 +140,25 @@ class MainActivity : AppCompatActivity() {
         webView.loadUrl(START_URL)
     }
 
+    private fun requestNotificationPermissionIfNeeded() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val granted = ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.POST_NOTIFICATIONS
+            ) == PackageManager.PERMISSION_GRANTED
+            if (!granted) {
+                ActivityCompat.requestPermissions(
+                    this,
+                    arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+                    REQ_POST_NOTIFICATIONS
+                )
+            }
+        }
+    }
+
     // Intentionally do NOT call webView.onPause() so audio keeps playing with screen off!
     override fun onDestroy() {
+        AudioKeepAliveService.mediaActionListener = null
         stopKeepAliveService()
         fetchExecutor.shutdownNow()
         webView.destroy()
@@ -125,13 +173,27 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun startKeepAliveService(title: String, showName: String) {
+    private fun dispatchMediaServiceUpdate(
+        isPlaying: Boolean,
+        title: String,
+        showName: String,
+        artworkUrl: String,
+        posMs: Long,
+        durMs: Long,
+        rate: Float
+    ) {
         val intent = Intent(this, AudioKeepAliveService::class.java).apply {
+            action = AudioKeepAliveService.ACTION_UPDATE
+            putExtra(AudioKeepAliveService.EXTRA_IS_PLAYING, isPlaying)
             putExtra(AudioKeepAliveService.EXTRA_TITLE, title)
             putExtra(AudioKeepAliveService.EXTRA_SHOW, showName)
+            putExtra(AudioKeepAliveService.EXTRA_ARTWORK_URL, artworkUrl)
+            putExtra(AudioKeepAliveService.EXTRA_POS_MS, posMs)
+            putExtra(AudioKeepAliveService.EXTRA_DUR_MS, durMs)
+            putExtra(AudioKeepAliveService.EXTRA_RATE, rate)
         }
         try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            if (isPlaying && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 ContextCompat.startForegroundService(this, intent)
             } else {
                 startService(intent)
@@ -156,7 +218,7 @@ class MainActivity : AppCompatActivity() {
                 connectTimeout = 15000
                 readTimeout = 20000
                 requestMethod = "GET"
-                setRequestProperty("User-Agent", "FamilyProjects-TaigiPodcast-Android/1.0")
+                setRequestProperty("User-Agent", "FamilyProjects-TaigiPodcast-Android/1.1")
                 setRequestProperty("Accept", "application/rss+xml, application/xml, application/json, text/xml, */*")
             }
             val code = conn.responseCode
@@ -215,15 +277,24 @@ class MainActivity : AppCompatActivity() {
         }
 
         @JavascriptInterface
-        fun onPlaybackStateChanged(isPlaying: Boolean, title: String, showName: String) {
+        fun updateMediaState(
+            isPlaying: Boolean,
+            title: String,
+            showName: String,
+            artworkUrl: String,
+            posMs: Long,
+            durMs: Long,
+            rate: Float
+        ) {
             isCurrentlyPlaying = isPlaying
             runOnUiThread {
-                if (isPlaying) {
-                    startKeepAliveService(title, showName)
-                } else {
-                    stopKeepAliveService()
-                }
+                dispatchMediaServiceUpdate(isPlaying, title, showName, artworkUrl, posMs, durMs, rate)
             }
+        }
+
+        @JavascriptInterface
+        fun onPlaybackStateChanged(isPlaying: Boolean, title: String, showName: String) {
+            updateMediaState(isPlaying, title, showName, "", 0L, 0L, 1.0f)
         }
 
         @JavascriptInterface
