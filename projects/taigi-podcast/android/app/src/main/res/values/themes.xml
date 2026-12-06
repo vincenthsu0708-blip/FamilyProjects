@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.TaigiPodcast" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:statusBarColor">#F8F3EA</item>
+        <item name="android:navigationBarColor">#251C14</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">#F8F3EA</item>
+    </style>
+</resources>

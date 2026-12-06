@@ -1,0 +1,32 @@
+{
+  "hubTitle": "家人專用應用程式中心｜FamilyProjects",
+  "updatedAt": "2026-12-06T04:15:00Z",
+  "apps": [
+    {
+      "id": "taigi_podcast",
+      "name": "台語好聲電台（給家人的台語 Podcast）",
+      "version": "1.0.0",
+      "summary": "精選 8 檔優質台語 Podcast（共 2162 集），大字體長輩友善設計，支援選集播放、自動記錄已播與續播進度、新集數更新提醒、語速調整與睡前定時。",
+      "webAppUrl": "./app/",
+      "apk": {
+        "filename": "TaigiPodcast_v1.0.0.apk",
+        "path": "./downloads/taigi_podcast/TaigiPodcast_v1.0.0.apk",
+        "version": "1.0.0",
+        "versionCode": 1,
+        "sizeBytes": 3942193,
+        "sha256": "0eb65608b892c56fed55d2c9325cf2cb8c1d652d368133f05ce16daa880b731f",
+        "minAndroid": "Android 7.0+ (API 24+)",
+        "updatedAt": "2026-12-06T04:15:00Z"
+      },
+      "podcastCount": 8,
+      "totalEpisodes": 2162,
+      "features": [
+        "大字體三段切換（標準／大字／特大）",
+        "點進節目自由挑選集數，支援「最新優先」或「從第 1 集開始聽」",
+        "自動記錄已播過集數與上次聽到第幾分鐘，一鍵繼續收聽",
+        "首頁即時顯示「有新集數」更新狀態，Android 版支援一鍵直連官方 RSS 更新",
+        "倒退 15 秒／快轉 30 秒、0.85x～1.2x 語速、睡前定時關閉、關螢幕背景續播"
+      ]
+    }
+  ]
+}

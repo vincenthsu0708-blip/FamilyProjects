@@ -1,0 +1,26 @@
+{
+  "name": "台語好聲電台・給家人的台語 Podcast",
+  "short_name": "台語好聲",
+  "description": "專為爸媽與家人打造的優質台語 Podcast 播放器，大字體好操作，自動記錄已播集數與新集數提醒。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F8F3EA",
+  "theme_color": "#B84726",
+  "lang": "zh-TW",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

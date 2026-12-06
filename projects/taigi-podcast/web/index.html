@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#B84726">
+  <meta name="description" content="台語好聲電台：專為爸媽與家人精選的 8 檔優質台語 Podcast 播放器，大字體設計、選集播放、自動記錄已播進度與新集數更新提醒。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="台語好聲">
+  <title>台語好聲電台｜給家人的優質台語 Podcast</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="font-large">
+  <!-- Top App Bar -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brand-home" role="button" tabindex="0" aria-label="回到節目總覽">
+        <img src="./icons/icon.svg" alt="" class="brand-icon" width="44" height="44">
+        <div class="brand-text">
+          <h1 class="brand-title">台語好聲電台</h1>
+          <p class="brand-sub">精選 8 檔優質台語節目</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="font-switcher" role="group" aria-label="調整字體大小">
+          <button type="button" class="font-btn" data-size="normal" id="font-normal">標準</button>
+          <button type="button" class="font-btn active" data-size="large" id="font-large">大字</button>
+          <button type="button" class="font-btn" data-size="xlarge" id="font-xlarge">特大</button>
+        </div>
+        <button type="button" class="refresh-btn" id="btn-refresh-all" aria-label="檢查最新集數">
+          <svg class="icon-svg refresh-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M21 3v6h-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>檢查更新</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-wrap" id="main-content">
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view active" aria-label="台語 Podcast 節目總覽">
+      <!-- Continue Listening Banner (hidden when no history) -->
+      <div id="continue-card" class="continue-card hidden">
+        <div class="continue-label">上次聽到這裡</div>
+        <div class="continue-body">
+          <img id="continue-art" class="continue-art" src="" alt="" loading="lazy">
+          <div class="continue-info">
+            <div id="continue-show" class="continue-show"></div>
+            <div id="continue-title" class="continue-title"></div>
+            <div id="continue-progress-text" class="continue-progress-text"></div>
+            <div class="progress-track-sm">
+              <div id="continue-progress-fill" class="progress-fill-sm"></div>
+            </div>
+          </div>
+          <button type="button" id="btn-continue-play" class="continue-play-btn" aria-label="繼續播放">
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 5.5v13l11-6.5z" fill="currentColor"/>
+            </svg>
+            <span>繼續聽</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Status Strip -->
+      <div class="home-status-bar">
+        <div id="home-update-summary" class="home-update-summary">載入節目清單中…</div>
+        <div id="home-sync-time" class="home-sync-time"></div>
+      </div>
+
+      <!-- 8 Curated Podcasts Grid -->
+      <div id="podcast-grid" class="podcast-grid" aria-live="polite"></div>
+
+      <!-- Gentle Footer Note -->
+      <footer class="home-footer">
+        <p>點選任一節目即可挑選集數播放，播過會自動幫您記下來。</p>
+        <p class="footer-links">
+          <a href="../index.html" id="link-family-hub" class="footer-link">回到家人 App 更新首頁</a>
+        </p>
+      </footer>
+    </section>
+
+    <!-- PODCAST DETAIL / EPISODES VIEW -->
+    <section id="view-detail" class="view" aria-label="節目集數清單">
+      <div class="detail-nav">
+        <button type="button" id="btn-back-home" class="back-btn">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>返回全部節目</span>
+        </button>
+
+        <div class="detail-nav-actions">
+          <button type="button" id="btn-refresh-show" class="secondary-btn">
+            <svg class="icon-svg refresh-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M21 3v6h-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>更新集數</span>
+          </button>
+          <a id="link-external-show" class="secondary-btn" href="#" target="_blank" rel="noopener noreferrer">
+            <span>原網站</span>
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 4h6v6M10 14L20 4M19 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Show Header Card -->
+      <div class="show-hero" id="show-hero">
+        <img id="detail-art" class="detail-art" src="" alt="">
+        <div class="detail-meta">
+          <div class="detail-badges">
+            <span id="detail-category" class="cat-pill"></span>
+            <span id="detail-count-pill" class="count-pill"></span>
+            <span id="detail-played-pill" class="played-summary-pill"></span>
+          </div>
+          <h2 id="detail-name" class="detail-name"></h2>
+          <p id="detail-desc" class="detail-desc"></p>
+          <div class="detail-cta-row">
+            <button type="button" id="btn-play-primary" class="primary-cta-btn">
+              <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 5.5v13l11-6.5z" fill="currentColor"/>
+              </svg>
+              <span id="btn-play-primary-label">播放最新一集</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Episode Filter / Sort / Search Controls -->
+      <div class="episodes-toolbar">
+        <div class="filter-tabs" role="tablist" aria-label="篩選集數">
+          <button type="button" class="filter-tab active" data-filter="all" id="tab-all">全部</button>
+          <button type="button" class="filter-tab" data-filter="unplayed" id="tab-unplayed">未聽過</button>
+          <button type="button" class="filter-tab" data-filter="played" id="tab-played">已播過</button>
+        </div>
+
+        <div class="toolbar-right">
+          <button type="button" id="btn-sort-toggle" class="sort-btn" aria-label="切換集數排列順序">
+            <span id="sort-label">最新優先 ↓</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="search-row">
+        <label class="sr-only" for="episode-search">搜尋集數</label>
+        <div class="search-box">
+          <svg class="icon-svg search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <input type="search" id="episode-search" class="search-input" placeholder="搜尋集數標題或主題（例如：中醫、故事）" autocomplete="off">
+          <button type="button" id="btn-clear-search" class="search-clear hidden" aria-label="清除搜尋">✕</button>
+        </div>
+      </div>
+
+      <!-- Episode List -->
+      <div id="episode-list" class="episode-list" aria-live="polite"></div>
+
+      <div id="load-more-wrap" class="load-more-wrap hidden">
+        <button type="button" id="btn-load-more" class="load-more-btn">顯示更多集數</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Persistent Bottom Mini Player -->
+  <aside id="mini-player" class="mini-player hidden" aria-label="正在播放控制列">
+    <div class="mini-progress-bar">
+      <div id="mini-progress-fill" class="mini-progress-fill"></div>
+    </div>
+    <div class="mini-inner">
+      <button type="button" id="btn-open-sheet" class="mini-info-btn" aria-label="展開大畫面播放器">
+        <img id="mini-art" class="mini-art" src="" alt="">
+        <div class="mini-text">
+          <div id="mini-title" class="mini-title">尚未選擇集數</div>
+          <div id="mini-sub" class="mini-sub">點一下展開大畫面</div>
+        </div>
+      </button>
+
+      <div class="mini-controls">
+        <button type="button" id="mini-back15" class="mini-circle-btn" aria-label="倒退 15 秒" title="倒退 15 秒">
+          <span>-15</span>
+        </button>
+        <button type="button" id="mini-play-pause" class="mini-play-btn" aria-label="播放或暫停">
+          <svg id="mini-icon-play" class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 5.5v13l11-6.5z" fill="currentColor"/>
+          </svg>
+          <svg id="mini-icon-pause" class="icon-svg hidden" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="6" y="5" width="4.5" height="14" rx="1.5" fill="currentColor"/>
+            <rect x="13.5" y="5" width="4.5" height="14" rx="1.5" fill="currentColor"/>
+          </svg>
+        </button>
+        <button type="button" id="mini-expand-btn" class="mini-expand-btn" aria-label="展開大畫面播放器">
+          <span>大畫面</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Full-Screen Elder-Friendly Player Sheet -->
+  <div id="player-sheet" class="player-sheet hidden" role="dialog" aria-modal="true" aria-label="大畫面播放器">
+    <div class="sheet-backdrop" id="sheet-backdrop"></div>
+    <div class="sheet-panel">
+      <div class="sheet-header">
+        <button type="button" id="btn-close-sheet" class="sheet-close-btn">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>縮小返回選單</span>
+        </button>
+        <button type="button" id="btn-sheet-mark-played" class="sheet-played-btn">
+          <span id="sheet-mark-label">標記已播過</span>
+        </button>
+      </div>
+
+      <div class="sheet-body">
+        <div class="sheet-cover-wrap">
+          <img id="sheet-art" class="sheet-art" src="" alt="">
+          <div id="sheet-status-pill" class="sheet-status-pill hidden">正在載入聲音…</div>
+        </div>
+
+        <div class="sheet-meta">
+          <div id="sheet-show-name" class="sheet-show-name"></div>
+          <h3 id="sheet-ep-title" class="sheet-ep-title"></h3>
+          <div id="sheet-ep-date" class="sheet-ep-date"></div>
+        </div>
+
+        <!-- Scrubber -->
+        <div class="sheet-scrubber">
+          <input type="range" id="seek-slider" class="seek-slider" min="0" max="1000" value="0" aria-label="調整播放進度">
+          <div class="time-row">
+            <span id="time-current">00:00</span>
+            <span id="time-total">00:00</span>
+          </div>
+        </div>
+
+        <!-- Big Primary Controls -->
+        <div class="sheet-controls">
+          <button type="button" id="btn-prev-ep" class="ctrl-sub-btn" aria-label="上一集">
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 6h2.5v12H6zm3.5 6l9-6v12z" fill="currentColor"/>
+            </svg>
+            <span>上一集</span>
+          </button>
+
+          <button type="button" id="btn-rewind-15" class="ctrl-skip-btn" aria-label="倒退 15 秒">
+            <span class="skip-num">15</span>
+            <span class="skip-label">倒退秒</span>
+          </button>
+
+          <button type="button" id="btn-sheet-play" class="ctrl-play-btn" aria-label="播放或暫停">
+            <svg id="sheet-icon-play" class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 5v14l12-7z" fill="currentColor"/>
+            </svg>
+            <svg id="sheet-icon-pause" class="icon-svg hidden" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="6" y="5" width="4.5" height="14" rx="1.5" fill="currentColor"/>
+              <rect x="13.5" y="5" width="4.5" height="14" rx="1.5" fill="currentColor"/>
+            </svg>
+          </button>
+
+          <button type="button" id="btn-forward-30" class="ctrl-skip-btn" aria-label="快轉 30 秒">
+            <span class="skip-num">30</span>
+            <span class="skip-label">快轉秒</span>
+          </button>
+
+          <button type="button" id="btn-next-ep" class="ctrl-sub-btn" aria-label="下一集">
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15.5 6H18v12h-2.5zM5.5 18V6l9 6z" fill="currentColor"/>
+            </svg>
+            <span>下一集</span>
+          </button>
+        </div>
+
+        <!-- Secondary Comfort Controls: Speed + Sleep Timer + Auto-Next -->
+        <div class="sheet-tools">
+          <div class="tool-group">
+            <div class="tool-title">說話速度</div>
+            <div class="pill-group" id="speed-group">
+              <button type="button" class="pill-opt" data-rate="0.85">0.85x 慢</button>
+              <button type="button" class="pill-opt active" data-rate="1">1.0x 正常</button>
+              <button type="button" class="pill-opt" data-rate="1.2">1.2x 稍快</button>
+            </div>
+          </div>
+
+          <div class="tool-group">
+            <div class="tool-title">睡前定時關閉 <span id="sleep-countdown" class="sleep-countdown"></span></div>
+            <div class="pill-group" id="sleep-group">
+              <button type="button" class="pill-opt active" data-sleep="off">關閉</button>
+              <button type="button" class="pill-opt" data-sleep="15">15分</button>
+              <button type="button" class="pill-opt" data-sleep="30">30分</button>
+              <button type="button" class="pill-opt" data-sleep="45">45分</button>
+              <button type="button" class="pill-opt" data-sleep="episode">播完這集</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Error Helper (only visible if audio fails to load) -->
+        <div id="player-error-box" class="player-error-box hidden">
+          <p id="player-error-text">這集聲音暫時無法載入，請確認網路連線或改用原網站收聽。</p>
+          <div class="player-error-actions">
+            <button type="button" id="btn-retry-audio" class="secondary-btn">重新嘗試</button>
+            <a id="link-error-external" class="secondary-btn" href="#" target="_blank" rel="noopener noreferrer">開原網站聽</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Persistent Audio Element -->
+  <audio id="audio-player" preload="metadata" playsinline></audio>
+
+  <script src="./app.js"></script>
+</body>
+</html>

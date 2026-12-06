@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C8532C"/>
+      <stop offset="100%" stop-color="#9A3618"/>
+    </linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFBF2"/>
+      <stop offset="100%" stop-color="#F2E4CE"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Subtle warm sound waves above radio -->
+  <path d="M188 124 A94 94 0 0 1 324 124" fill="none" stroke="#FCE7CC" stroke-width="16" stroke-linecap="round" opacity="0.55"/>
+  <path d="M216 154 A54 54 0 0 1 296 154" fill="none" stroke="#FCE7CC" stroke-width="16" stroke-linecap="round" opacity="0.85"/>
+  <!-- Vintage Warm Radio Body -->
+  <rect x="86" y="182" width="340" height="224" rx="42" fill="url(#cream)"/>
+  <!-- Antenna / Handle -->
+  <path d="M168 182 L222 132" stroke="#FCE7CC" stroke-width="14" stroke-linecap="round"/>
+  <!-- Speaker Grille Circle -->
+  <circle cx="188" cy="294" r="70" fill="#2A5E49"/>
+  <circle cx="188" cy="294" r="48" fill="none" stroke="#E5F2EC" stroke-width="10" stroke-dasharray="12 10"/>
+  <circle cx="188" cy="294" r="18" fill="#FFFBF2"/>
+  <!-- Tuning Dial & Knobs -->
+  <rect x="284" y="232" width="108" height="44" rx="14" fill="#E6D4BC"/>
+  <line x1="302" y1="254" x2="374" y2="254" stroke="#7A624D" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="348" cy="254" r="10" fill="#B84726"/>
+  <circle cx="312" cy="332" r="24" fill="#B84726"/>
+  <circle cx="372" cy="332" r="24" fill="#2A5E49"/>
+  <!-- Radio Feet -->
+  <rect x="130" y="402" width="44" height="18" rx="9" fill="#6F2610"/>
+  <rect x="338" y="402" width="44" height="18" rx="9" fill="#6F2610"/>
+</svg>
