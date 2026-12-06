@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-06T04:03:58Z",
-  "fetchedTs": 1796529838,
+  "fetchedAt": "2026-12-06T16:24:37Z",
+  "fetchedTs": 1796574277,
   "podcastCount": 8,
   "podcasts": [
     {
@@ -136,12 +136,13 @@
       "fallbackRssUrl": null,
       "artworkUrl": "https://files.soundon.fm/1784691221220-f51e465c-156c-44ed-b5d5-331619b43dd5.jpeg",
       "accentColor": "#C46A1D",
-      "episodeCount": 1111,
-      "latestEpisodeId": "smile_taiwanese_71c59f475174",
-      "latestEpisodeTitle": "EP1112-孟婆 (下)",
-      "latestPubTs": 1796472000,
-      "latestPubDate": "2026-12-05",
+      "episodeCount": 1112,
+      "latestEpisodeId": "smile_taiwanese_bc42a80182a8",
+      "latestEpisodeTitle": "EP1113-台語佛典故事【拜佛禮佛人人平等】",
+      "latestPubTs": 1796558400,
+      "latestPubDate": "2026-12-06",
       "recentPubTimestamps": [
+        1796558400,
         1796472000,
         1796385600,
         1796299200,
@@ -150,8 +151,7 @@
         1796040000,
         1795960800,
         1795874400,
-        1795780800,
-        1795694400
+        1795780800
       ]
     },
     {
