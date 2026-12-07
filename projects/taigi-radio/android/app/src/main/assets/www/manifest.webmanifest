@@ -1,0 +1,26 @@
+{
+  "name": "台語直播收音機・給家人的台語電台",
+  "short_name": "台語收音機",
+  "description": "專為爸媽與家人精選 8 大本土台語廣播電台，點一下就收聽直播，大字體好操作，支援快捷列換台與睡前定時。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F8F3EA",
+  "theme_color": "#246349",
+  "lang": "zh-TW",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" class="font-normal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#246349">
+  <meta name="description" content="台語直播收音機：專為爸媽與家人精選 8 大本土台語廣播電台（領袖、曾文溪、下港之聲、寶島主人、快樂高雄、成功、神農、鳳鳴），點一下即刻收聽。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="台語收音機">
+  <title>台語直播收音機｜8 大本土台語電台</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="./icons/icon.svg" alt="" class="brand-icon" width="44" height="44">
+        <div class="brand-text">
+          <h1 class="brand-title">台語直播收音機</h1>
+          <p class="brand-sub">精選 8 大本土台語電台・點一下就聽</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="font-switcher" role="group" aria-label="調整字體大小">
+          <button type="button" class="font-btn active" data-size="normal" id="font-normal">標準</button>
+          <button type="button" class="font-btn" data-size="large" id="font-large">大字</button>
+          <button type="button" class="font-btn" data-size="xlarge" id="font-xlarge">特大</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- Last Listened Quick Resume Banner -->
+    <section id="resume-card" class="resume-card hidden" aria-label="上次收聽電台">
+      <div class="resume-label">上次收聽的電台</div>
+      <div class="resume-body">
+        <div id="resume-freq" class="resume-freq-badge">FM 89.9</div>
+        <div class="resume-info">
+          <div id="resume-name" class="resume-name"></div>
+          <div id="resume-region" class="resume-region"></div>
+        </div>
+        <button type="button" id="btn-resume-play" class="resume-play-btn">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 5.5v13l11-6.5z" fill="currentColor"/>
+          </svg>
+          <span>立即收聽</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Filter Strip -->
+    <div class="toolbar-row">
+      <div class="filter-tabs" role="tablist" aria-label="電台篩選">
+        <button type="button" class="filter-tab active" data-filter="all" id="tab-all">全部電台 (8)</button>
+        <button type="button" class="filter-tab" data-filter="fav" id="tab-fav">★ 常用電台</button>
+      </div>
+      <div id="mode-pill" class="mode-pill">直播串流就緒</div>
+    </div>
+
+    <!-- Station Cards Grid -->
+    <section id="station-grid" class="station-grid" aria-label="台語廣播電台清單" aria-live="polite"></section>
+
+    <footer class="home-footer">
+      <p>點擊任一電台立即收聽現場直播，按 ★ 可把最常聽的電台置頂。</p>
+      <p class="footer-links">
+        <a href="../index.html" id="link-family-hub" class="footer-link">回到家人 App 更新首頁</a>
+      </p>
+    </footer>
+  </main>
+
+  <!-- Persistent Bottom Now-Playing Bar -->
+  <aside id="mini-player" class="mini-player hidden" aria-label="目前收聽電台控制列">
+    <div class="mini-inner">
+      <button type="button" id="btn-open-sheet" class="mini-info-btn" aria-label="展開大畫面收音機">
+        <div id="mini-freq" class="mini-freq">FM</div>
+        <div class="mini-text">
+          <div id="mini-title" class="mini-title">尚未選擇電台</div>
+          <div id="mini-status" class="mini-status">點一下展開大畫面</div>
+        </div>
+      </button>
+
+      <div class="mini-controls">
+        <button type="button" id="mini-prev" class="mini-circle-btn" aria-label="上一台" title="上一台">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6h2.2v12H6zm3.3 6l8.7-6v12z" fill="currentColor"/>
+          </svg>
+        </button>
+        <button type="button" id="mini-play-pause" class="mini-play-btn" aria-label="播放或暫停">
+          <svg id="mini-icon-play" class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 5.5v13l11-6.5z" fill="currentColor"/>
+          </svg>
+          <svg id="mini-icon-pause" class="icon-svg hidden" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="6" y="5" width="4.5" height="14" rx="1.5" fill="currentColor"/>
+            <rect x="13.5" y="5" width="4.5" height="14" rx="1.5" fill="currentColor"/>
+          </svg>
+        </button>
+        <button type="button" id="mini-next" class="mini-circle-btn" aria-label="下一台" title="下一台">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15.8 6H18v12h-2.2zM6 18V6l8.7 6z" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Full-Screen Elder-Friendly Radio Player Sheet -->
+  <div id="player-sheet" class="player-sheet hidden" role="dialog" aria-modal="true" aria-label="大畫面收音機">
+    <div class="sheet-backdrop" id="sheet-backdrop"></div>
+    <div class="sheet-panel">
+      <div class="sheet-header">
+        <button type="button" id="btn-close-sheet" class="sheet-close-btn">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>縮小返回電台</span>
+        </button>
+        <button type="button" id="btn-sheet-fav" class="sheet-fav-btn">
+          <span id="sheet-fav-label">☆ 加入常用</span>
+        </button>
+      </div>
+
+      <div class="sheet-body">
+        <!-- Classic Radio Dial Card -->
+        <div class="dial-box" id="dial-box">
+          <div class="dial-live-row">
+            <span id="dial-live-dot" class="live-dot"></span>
+            <span id="dial-status-text" class="dial-status-text">準備連線…</span>
+          </div>
+          <div id="sheet-freq" class="dial-freq">FM 89.9</div>
+          <div class="dial-scale" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span class="tall"></span>
+            <span></span><span></span><span></span><span></span><span class="tall needle"></span>
+            <span></span><span></span><span></span><span></span><span class="tall"></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div id="sheet-region" class="dial-region">台南 / 嘉義</div>
+        </div>
+
+        <div class="sheet-meta">
+          <h2 id="sheet-name" class="sheet-name"></h2>
+          <p id="sheet-desc" class="sheet-desc"></p>
+        </div>
+
+        <!-- Big Primary Controls -->
+        <div class="sheet-controls">
+          <button type="button" id="btn-prev-station" class="ctrl-side-btn" aria-label="上一台">
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 6h2.5v12H6zm3.5 6l9-6v12z" fill="currentColor"/>
+            </svg>
+            <span>上一台</span>
+          </button>
+
+          <button type="button" id="btn-sheet-play" class="ctrl-play-btn" aria-label="播放或停止">
+            <svg id="sheet-icon-play" class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 5v14l12-7z" fill="currentColor"/>
+            </svg>
+            <svg id="sheet-icon-pause" class="icon-svg hidden" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="6" y="5" width="4.5" height="14" rx="1.5" fill="currentColor"/>
+              <rect x="13.5" y="5" width="4.5" height="14" rx="1.5" fill="currentColor"/>
+            </svg>
+          </button>
+
+          <button type="button" id="btn-next-station" class="ctrl-side-btn" aria-label="下一台">
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15.5 6H18v12h-2.5zM5.5 18V6l9 6z" fill="currentColor"/>
+            </svg>
+            <span>下一台</span>
+          </button>
+        </div>
+
+        <!-- Sleep Timer -->
+        <div class="sheet-tools">
+          <div class="tool-title">睡前定時關閉 <span id="sleep-countdown" class="sleep-countdown"></span></div>
+          <div class="pill-group" id="sleep-group">
+            <button type="button" class="pill-opt active" data-sleep="off">關閉</button>
+            <button type="button" class="pill-opt" data-sleep="15">15分</button>
+            <button type="button" class="pill-opt" data-sleep="30">30分</button>
+            <button type="button" class="pill-opt" data-sleep="45">45分</button>
+            <button type="button" class="pill-opt" data-sleep="60">60分</button>
+          </div>
+        </div>
+
+        <!-- Error / Web Fallback Box -->
+        <div id="player-error-box" class="player-error-box hidden">
+          <p id="player-error-text">這台目前無法直接連線，請按「重新連線」或改開電台原網頁收聽。</p>
+          <div class="player-error-actions">
+            <button type="button" id="btn-retry-stream" class="secondary-btn">重新連線</button>
+            <a id="link-error-external" class="secondary-btn" href="#" target="_blank" rel="noopener noreferrer">開原網站收聽 ↗</a>
+          </div>
+        </div>
+
+        <div class="sheet-ext-row">
+          <a id="link-station-web" class="sheet-ext-link" href="#" target="_blank" rel="noopener noreferrer">
+            前往電台官方／備用收聽網頁 ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Web Fallback Audio Element (used on browser PWA; Android APK uses native ExoPlayer) -->
+  <audio id="audio-player" preload="none" playsinline></audio>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#B84726">
-  <meta name="description" content="FamilyProjects 家人專用應用程式中心：台語好聲電台線上收聽 PWA 與 Android APK 最新版本下載更新頁。">
+  <meta name="description" content="FamilyProjects 家人專用應用程式中心：台語好聲電台 Podcast 與台語直播收音機線上收聽 PWA 與 Android APK 最新版本下載更新頁。">
   <title>FamilyProjects｜家人專用應用程式與更新中心</title>
   <link rel="icon" type="image/svg+xml" href="./app/icons/icon.svg">
   <link rel="apple-touch-icon" href="./app/icons/apple-touch-icon.png">
@@ -25,6 +25,7 @@
       --accent: #B84726;
       --accent-hover: #98371B;
       --green: #246349;
+      --green-hover: #1B4E39;
       --green-soft: #E5F3EC;
       --green-border: #B5D9C8;
       --font-sans: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
@@ -32,6 +33,8 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -48,7 +51,7 @@
     .container {
       max-width: 1020px;
       margin: 0 auto;
-      padding: 28px 18px 60px;
+      padding: 26px 18px 60px;
     }
 
     .site-header {
@@ -57,9 +60,9 @@
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
-      padding-bottom: 22px;
+      padding-bottom: 18px;
       border-bottom: 1.5px solid var(--border);
-      margin-bottom: 28px;
+      margin-bottom: 20px;
     }
 
     .header-brand {
@@ -78,7 +81,7 @@
     .site-title {
       margin: 0;
       font-family: var(--font-serif);
-      font-size: 1.7rem;
+      font-size: 1.68rem;
       font-weight: 800;
       letter-spacing: 0.03em;
       line-height: 1.25;
@@ -109,14 +112,53 @@
       color: var(--accent);
     }
 
+    /* Quick Nav */
+    .quick-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .quick-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 0.94rem;
+      text-decoration: none;
+      transition: transform 0.14s ease, border-color 0.16s ease;
+    }
+
+    .quick-pill:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .quick-pill.is-radio:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
     /* Featured App Card */
     .hero-card {
       background: var(--surface);
       border: 2px solid var(--border);
       border-radius: 26px;
-      padding: 28px;
+      padding: 26px;
       box-shadow: 0 10px 30px rgba(56, 38, 22, 0.08);
-      margin-bottom: 28px;
+      margin-bottom: 24px;
+    }
+
+    .hero-card.is-radio-card {
+      border-color: var(--green-border);
+      background: linear-gradient(180deg, #FFFDF9 0%, #F4FAF7 100%);
     }
 
     .hero-top {
@@ -127,11 +169,11 @@
     }
 
     .hero-app-icon {
-      width: 88px;
-      height: 88px;
+      width: 84px;
+      height: 84px;
       border-radius: 22px;
       flex-shrink: 0;
-      box-shadow: 0 8px 20px rgba(154, 54, 24, 0.22);
+      box-shadow: 0 8px 20px rgba(56, 38, 22, 0.18);
     }
 
     .hero-info {
@@ -169,23 +211,23 @@
     .hero-title {
       margin: 0 0 8px;
       font-family: var(--font-serif);
-      font-size: 1.65rem;
+      font-size: 1.56rem;
       font-weight: 800;
       line-height: 1.3;
     }
 
     .hero-desc {
-      margin: 0 0 18px;
+      margin: 0 0 16px;
       color: var(--ink-soft);
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
 
     .cta-row {
       display: flex;
       align-items: stretch;
       flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 20px;
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
     .btn-primary {
@@ -193,14 +235,14 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      padding: 15px 26px;
+      padding: 14px 24px;
       border-radius: 16px;
       background: var(--accent);
       color: #FFFFFF;
-      font-size: 1.08rem;
+      font-size: 1.04rem;
       font-weight: 800;
       text-decoration: none;
-      box-shadow: 0 8px 20px rgba(184, 71, 38, 0.28);
+      box-shadow: 0 8px 20px rgba(184, 71, 38, 0.26);
       transition: transform 0.14s ease, background 0.16s ease;
     }
 
@@ -214,20 +256,35 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      padding: 15px 24px;
+      padding: 14px 24px;
       border-radius: 16px;
       background: var(--green);
       color: #FFFFFF;
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       font-weight: 800;
       text-decoration: none;
       box-shadow: 0 8px 20px rgba(36, 99, 73, 0.24);
-      transition: transform 0.14s ease, opacity 0.16s ease;
+      transition: transform 0.14s ease, background 0.16s ease;
     }
 
     .btn-apk:hover {
-      opacity: 0.93;
+      background: var(--green-hover);
       transform: translateY(-1px);
+    }
+
+    .btn-outline-green {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 22px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 2px solid var(--green);
+      color: var(--green);
+      font-size: 1.02rem;
+      font-weight: 800;
+      text-decoration: none;
     }
 
     .apk-meta {
@@ -235,12 +292,12 @@
       border-radius: 14px;
       background: var(--surface-tint);
       border: 1px solid var(--border);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--ink-soft);
       display: flex;
       flex-wrap: wrap;
-      gap: 12px 22px;
-      margin-bottom: 20px;
+      gap: 10px 20px;
+      margin-bottom: 18px;
     }
 
     .apk-meta code {
@@ -265,7 +322,7 @@
     .feature-list li {
       position: relative;
       padding-left: 24px;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       color: var(--ink);
       font-weight: 500;
     }
@@ -282,7 +339,7 @@
     .section-heading {
       margin: 34px 0 14px;
       font-family: var(--font-serif);
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -314,7 +371,7 @@
 
     .guide-card h3 {
       margin: 0 0 10px;
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       font-weight: 800;
       color: var(--accent);
     }
@@ -323,18 +380,16 @@
       margin: 0;
       padding-left: 20px;
       color: var(--ink-soft);
-      font-size: 0.94rem;
+      font-size: 0.93rem;
     }
 
-    .guide-card li + li {
-      margin-top: 6px;
-    }
+    .guide-card li + li { margin-top: 6px; }
 
-    /* Curated 8 Shows Preview */
+    /* Lists Preview */
     .shows-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+      gap: 12px;
     }
 
     .show-item {
@@ -344,7 +399,7 @@
       background: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: 18px;
-      padding: 14px;
+      padding: 13px;
       text-decoration: none;
       color: inherit;
       transition: border-color 0.16s ease, transform 0.16s ease;
@@ -356,8 +411,8 @@
     }
 
     .show-cover {
-      width: 68px;
-      height: 68px;
+      width: 64px;
+      height: 64px;
       border-radius: 14px;
       object-fit: cover;
       flex-shrink: 0;
@@ -365,28 +420,27 @@
       border: 1px solid var(--border);
     }
 
-    .show-body {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .show-cat {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .show-name {
+    .freq-pill-box {
+      width: 72px;
+      min-height: 60px;
+      border-radius: 14px;
+      color: #FFFFFF;
       font-weight: 800;
-      font-size: 1rem;
-      margin: 2px 0;
-      color: var(--ink);
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+      flex-shrink: 0;
+      line-height: 1.25;
     }
 
-    .show-stats {
-      font-size: 0.82rem;
-      color: var(--ink-muted);
-    }
+    .show-body { min-width: 0; flex: 1; }
+    .show-cat { font-size: 0.78rem; font-weight: 700; color: var(--accent); }
+    .show-cat.is-green { color: var(--green); }
+    .show-name { font-weight: 800; font-size: 0.98rem; margin: 2px 0; color: var(--ink); }
+    .show-stats { font-size: 0.82rem; color: var(--ink-muted); }
 
     .site-footer {
       margin-top: 40px;
@@ -401,12 +455,8 @@
       .feature-list, .guide-grid, .shows-grid {
         grid-template-columns: 1fr;
       }
-      .hero-card {
-        padding: 20px;
-      }
-      .btn-primary, .btn-apk {
-        width: 100%;
-      }
+      .hero-card { padding: 20px; }
+      .btn-primary, .btn-apk, .btn-outline-green { width: 100%; }
     }
   </style>
 </head>
@@ -414,7 +464,7 @@
   <div class="container">
     <header class="site-header">
       <div class="header-brand">
-        <img src="./app/icons/icon.svg" alt="台語好聲電台圖示" class="header-icon">
+        <img src="./app/icons/icon.svg" alt="FamilyProjects" class="header-icon">
         <div>
           <h1 class="site-title">FamilyProjects 家人應用程式中心</h1>
           <p class="site-sub">獨立於兒童專案，專為爸媽與家人打造的好用工具與版本更新頁</p>
@@ -425,19 +475,64 @@
       </a>
     </header>
 
+    <nav class="quick-nav" aria-label="快捷導覽">
+      <a class="quick-pill is-radio" href="#app-radio">📻 台語直播收音機 (8 台即時播)</a>
+      <a class="quick-pill" href="#app-podcast">🎙️ 台語好聲電台 (Podcast 選集)</a>
+      <a class="quick-pill" href="#install-guide">📱 安裝與桌面教學</a>
+    </nav>
+
     <main>
-      <section class="hero-card" aria-label="台語好聲電台下載與線上收聽">
+      <!-- APP 1: TAIGI LIVE RADIO -->
+      <section class="hero-card is-radio-card" id="app-radio" aria-label="台語直播收音機下載與收聽">
+        <div class="hero-top">
+          <img src="./radio/icons/icon-192.png" alt="台語直播收音機" class="hero-app-icon">
+          <div class="hero-info">
+            <div class="version-row">
+              <span class="tag-green" id="radio-version">最新版載入中…</span>
+              <span class="tag-warm" id="radio-count">精選 8 大本土台語電台</span>
+              <span class="tag-warm">Android 原生 Media3 引擎・點一下秒播</span>
+            </div>
+            <h2 class="hero-title">台語直播收音機・8 大本土台語廣播電台</h2>
+            <p class="hero-desc" id="radio-summary">
+              收錄領袖 FM93.7、曾文溪 FM89.9、微微笑下港之聲 FM90.5、寶島聯播網、快樂聯播網高雄台、成功 AM936、神農 FM99.5、鳳鳴 AM1161。點一下電台立刻收聽現場直播，支援快捷列換台與睡前定時。
+            </p>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <a href="./downloads/taigi_radio/TaigiRadio_v1.0.0.apk" class="btn-apk" id="btn-download-radio-apk" download>
+            ⬇ 下載台語直播收音機 Android APK
+          </a>
+          <a href="./radio/" class="btn-outline-green" id="btn-open-radio-pwa">
+            ▶ 線上網頁版試聽
+          </a>
+        </div>
+
+        <div class="apk-meta" id="radio-apk-meta">
+          <span>正在讀取最新版本資訊…</span>
+        </div>
+
+        <ul class="feature-list">
+          <li>Android APK 內建 Media3 ExoPlayer，8 大台語電台全數一鍵秒播</li>
+          <li>自動處理 Revma 免過期轉址與備援串流，不怕連結失效</li>
+          <li>支援手機快捷列／鎖定畫面控制（上一台、暫停、下一台）與關螢幕續播</li>
+          <li>標準／大字／特大三段字體自適應、常用電台 ★ 置頂與睡前定時關閉</li>
+        </ul>
+      </section>
+
+      <!-- APP 2: TAIGI PODCAST -->
+      <section class="hero-card" id="app-podcast" aria-label="台語好聲電台 Podcast 下載與收聽">
         <div class="hero-top">
           <img src="./app/icons/icon-192.png" alt="台語好聲電台" class="hero-app-icon">
           <div class="hero-info">
             <div class="version-row">
-              <span class="tag-green" id="app-version">版本載入中…</span>
-              <span class="tag-warm" id="app-ep-count">精選 8 檔台語 Podcast</span>
+              <span class="tag-green" id="podcast-version">最新版載入中…</span>
+              <span class="tag-warm" id="podcast-ep-count">精選 8 檔台語 Podcast</span>
               <span class="tag-warm">每 6 小時自動同步最新集數</span>
             </div>
             <h2 class="hero-title">台語好聲電台・給家人的台語 Podcast</h2>
-            <p class="hero-desc" id="app-summary">
-              專為長輩與家人設計的大字體台語廣播播放器。點進節目即可自由選集收聽，自動記錄已播集數與上次聽到第幾分鐘，有新集數上架時會在節目卡片主動顯示更新提醒。
+            <p class="hero-desc" id="podcast-summary">
+              點進節目即可自由選集收聽，自動記錄已播集數與上次聽到第幾分鐘，有新集數上架時會在節目卡片主動顯示更新提醒。
             </p>
           </div>
         </div>
@@ -446,57 +541,61 @@
           <a href="./app/" class="btn-primary" id="btn-open-pwa">
             ▶ 立即線上收聽（網頁版 / 加入主畫面）
           </a>
-          <a href="./downloads/taigi_podcast/TaigiPodcast_v1.1.0.apk" class="btn-apk" id="btn-download-apk" download>
-            ⬇ 下載 Android APK 安裝檔
+          <a href="./downloads/taigi_podcast/TaigiPodcast_v1.1.0.apk" class="btn-apk" id="btn-download-podcast-apk" download>
+            ⬇ 下載台語 Podcast Android APK
           </a>
         </div>
 
-        <div class="apk-meta" id="apk-meta">
+        <div class="apk-meta" id="podcast-apk-meta">
           <span>正在讀取最新版本資訊…</span>
         </div>
 
-        <ul class="feature-list" id="feature-list">
+        <ul class="feature-list">
           <li>大字體三段切換（標準／大字／特大，自動依手機解析度調整）</li>
           <li>點進節目選集播放，支援「最新優先」與「從第 1 集聽」</li>
           <li>自動記錄已播集數與續播進度，首頁一鍵繼續收聽</li>
-          <li>節目卡片主動顯示「有新集數」更新狀態與 NEW 標記</li>
-          <li>倒退 15 秒／快轉 30 秒、0.85x～1.2x 語速與睡前定時</li>
-          <li>Android 支援快捷列／鎖定畫面控制（暫停、上一集、下一集、進度條）與關螢幕續播</li>
+          <li>Android 支援快捷列／鎖定畫面控制（暫停、上一集、下一集）與關螢幕續播</li>
         </ul>
       </section>
 
-      <h2 class="section-heading">
+      <h2 class="section-heading" id="install-guide">
         幫爸媽放上手機桌面的方法
-        <span class="section-note">兩種方式擇一即可，操作都只要 10 秒</span>
+        <span class="section-note">兩支 App 可同時安裝，圖示不同（綠＝收音機、橘＝Podcast）很好辨識</span>
       </h2>
       <div class="guide-grid">
         <div class="guide-card">
-          <h3>方式一：Android 手機／平板安裝 APK（推薦）</h3>
+          <h3>方式一：Android 手機／平板安裝 APK（最推薦）</h3>
           <ol>
-            <li>點擊上方綠色<strong>「下載 Android APK 安裝檔」</strong>按鈕。</li>
-            <li>下載完成後點開 <code>TaigiPodcast_v1.1.0.apk</code>，依提示允許「安裝未知應用程式」即可完成（舊版可直接覆蓋升級，收聽紀錄會保留）。</li>
-            <li>安裝後允許通知權限，即可在<strong>快捷列／鎖定畫面直接暫停、切換上一集／下一集</strong>，關螢幕也能繼續聽。</li>
+            <li>分別點擊上方綠色按鈕下載 <code>TaigiRadio</code> 或 <code>TaigiPodcast</code> 安裝檔。</li>
+            <li>下載完成後點開安裝（舊版可直接覆蓋升級，常用電台與已播紀錄會完整保留）。</li>
+            <li>首次開啟請點<strong>「允許通知」</strong>，即可在下拉快捷列與鎖定畫面直接切換上一台／暫停／下一台，關螢幕也能持續聽。</li>
           </ol>
         </div>
         <div class="guide-card">
-          <h3>方式二：iPhone / Android 直接「加入主畫面」</h3>
+          <h3>方式二：iPhone / Android 瀏覽器「加入主畫面」</h3>
           <ol>
-            <li>點擊上方橘紅色<strong>「立即線上收聽」</strong>開啟台語好聲電台。</li>
+            <li>點擊上方「線上收聽」開啟網頁版。</li>
             <li><strong>iPhone (Safari)</strong>：點下方「分享」圖示 → 選擇「加入主畫面」。</li>
-            <li><strong>Android (Chrome)</strong>：點右上角 ⋮ 選單 → 選擇「加到主畫面」或「安裝應用程式」，桌面上就會出現電台圖示！</li>
+            <li><strong>Android (Chrome)</strong>：點右上角 ⋮ 選單 → 選擇「加到主畫面」或「安裝應用程式」。</li>
           </ol>
         </div>
       </div>
 
       <h2 class="section-heading">
-        收錄的 8 檔優質台語節目
+        收錄的 8 大台語直播電台
+        <span class="section-note">點擊任一台可直接試聽</span>
+      </h2>
+      <div class="shows-grid" id="radio-grid"></div>
+
+      <h2 class="section-heading">
+        收錄的 8 檔優質台語 Podcast
         <span class="section-note" id="shows-sync-time">自動同步中…</span>
       </h2>
       <div class="shows-grid" id="shows-grid"></div>
     </main>
 
     <footer class="site-footer">
-      FamilyProjects · 台語好聲電台 · 本網頁由 GitHub Pages 提供，RSS 集數由 GitHub Actions 定時自動更新。
+      FamilyProjects · 台語直播收音機 &amp; 台語好聲電台 · 本網頁由 GitHub Pages 提供。
     </footer>
   </div>
 
@@ -510,30 +609,47 @@
         return d.toLocaleString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
       };
 
+      const renderApkMeta = (elId, apk) => {
+        const el = document.getElementById(elId);
+        if (!el || !apk) return;
+        el.innerHTML = `
+          <span><strong>檔名：</strong><code>${apk.filename}</code></span>
+          <span><strong>大小：</strong>${fmtSize(apk.sizeBytes)}</span>
+          <span><strong>相容：</strong>${apk.minAndroid}</span>
+          <span><strong>更新時間：</strong>${fmtTime(apk.updatedAt)}</span>
+          <span><strong>SHA-256：</strong><code>${apk.sha256.slice(0, 16)}…</code></span>
+        `;
+      };
+
       try {
         const res = await fetch('./downloads/catalog.json?t=' + Date.now(), { cache: 'no-store' });
         if (res.ok) {
           const cat = await res.json();
-          const app = (cat.apps || [])[0];
-          if (app) {
-            document.getElementById('app-version').textContent = '最新版 v' + app.version;
-            if (app.totalEpisodes) {
-              document.getElementById('app-ep-count').textContent = `精選 ${app.podcastCount} 檔・共 ${app.totalEpisodes} 集`;
+          const byId = Object.fromEntries((cat.apps || []).map((a) => [a.id, a]));
+
+          const rad = byId.taigi_radio;
+          if (rad) {
+            document.getElementById('radio-version').textContent = '最新版 v' + rad.version;
+            if (rad.stationCount) document.getElementById('radio-count').textContent = `精選 ${rad.stationCount} 大本土台語電台`;
+            if (rad.summary) document.getElementById('radio-summary').textContent = rad.summary;
+            if (rad.apk) {
+              const btn = document.getElementById('btn-download-radio-apk');
+              btn.href = rad.apk.path;
+              btn.textContent = `⬇ 下載台語直播收音機 APK (v${rad.apk.version} · ${fmtSize(rad.apk.sizeBytes)})`;
+              renderApkMeta('radio-apk-meta', rad.apk);
             }
-            if (app.summary) {
-              document.getElementById('app-summary').textContent = app.summary;
-            }
-            if (app.apk) {
-              const btn = document.getElementById('btn-download-apk');
-              btn.href = app.apk.path;
-              btn.textContent = `⬇ 下載 Android APK (v${app.apk.version} · ${fmtSize(app.apk.sizeBytes)})`;
-              document.getElementById('apk-meta').innerHTML = `
-                <span><strong>檔名：</strong><code>${app.apk.filename}</code></span>
-                <span><strong>大小：</strong>${fmtSize(app.apk.sizeBytes)}</span>
-                <span><strong>相容：</strong>${app.apk.minAndroid}</span>
-                <span><strong>更新時間：</strong>${fmtTime(app.apk.updatedAt)}</span>
-                <span><strong>SHA-256：</strong><code>${app.apk.sha256.slice(0, 16)}…</code></span>
-              `;
+          }
+
+          const pod = byId.taigi_podcast;
+          if (pod) {
+            document.getElementById('podcast-version').textContent = '最新版 v' + pod.version;
+            if (pod.totalEpisodes) document.getElementById('podcast-ep-count').textContent = `精選 ${pod.podcastCount} 檔・共 ${pod.totalEpisodes} 集`;
+            if (pod.summary) document.getElementById('podcast-summary').textContent = pod.summary;
+            if (pod.apk) {
+              const btn = document.getElementById('btn-download-podcast-apk');
+              btn.href = pod.apk.path;
+              btn.textContent = `⬇ 下載台語 Podcast APK (v${pod.apk.version} · ${fmtSize(pod.apk.sizeBytes)})`;
+              renderApkMeta('podcast-apk-meta', pod.apk);
             }
           }
         }
@@ -542,12 +658,32 @@
       }
 
       try {
+        const res = await fetch('./radio/data/stations.json?t=' + Date.now(), { cache: 'no-store' });
+        if (res.ok) {
+          const stations = await res.json();
+          document.getElementById('radio-grid').innerHTML = stations
+            .sort((a, b) => a.order - b.order)
+            .map((s) => `
+              <a class="show-item" href="./radio/">
+                <div class="freq-pill-box" style="background:${s.accentColor || '#246349'}">${s.frequency}</div>
+                <div class="show-body">
+                  <div class="show-cat is-green">${s.order}. ${s.region}</div>
+                  <div class="show-name">${s.name}</div>
+                  <div class="show-stats">${s.description.slice(0, 34)}…</div>
+                </div>
+              </a>
+            `).join('');
+        }
+      } catch (e) {
+        console.warn('radio stations load skipped', e);
+      }
+
+      try {
         const res = await fetch('./app/data/index.json?t=' + Date.now(), { cache: 'no-store' });
         if (res.ok) {
           const idx = await res.json();
           document.getElementById('shows-sync-time').textContent = '最後同步：' + fmtTime(idx.fetchedAt);
-          const grid = document.getElementById('shows-grid');
-          grid.innerHTML = (idx.podcasts || [])
+          document.getElementById('shows-grid').innerHTML = (idx.podcasts || [])
             .sort((a, b) => a.order - b.order)
             .map((p) => `
               <a class="show-item" href="./app/">

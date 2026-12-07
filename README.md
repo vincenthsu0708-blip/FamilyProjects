@@ -5,13 +5,15 @@
 ## 線上收聽與更新下載網頁 (GitHub Pages)
 
 - **家人應用程式更新首頁**：https://vincenthsu0708-blip.github.io/FamilyProjects/
-- **台語好聲電台（網頁 PWA 直接收聽）**：https://vincenthsu0708-blip.github.io/FamilyProjects/app/
+- **台語直播收音機（8 大本土台語電台 PWA）**：https://vincenthsu0708-blip.github.io/FamilyProjects/radio/
+- **台語好聲電台（台語 Podcast 網頁 PWA）**：https://vincenthsu0708-blip.github.io/FamilyProjects/app/
 
 ## 專案列表
 
 | 專案資料夾 | 名稱 | 支援形式 | 說明 |
 |---|---|---|---|
-| `projects/taigi-podcast` | 台語好聲電台（優質台語 Podcast） | 網頁 PWA ＋ Android APK | 收錄 8 檔精選優質台語 Podcast（共 2,100+ 集），支援大字體切換、選集播放、自動記錄已播與續播進度、新集數更新狀態提醒、語速與睡前定時，以及 Android 關螢幕背景收聽 |
+| `projects/taigi-radio` | 台語直播收音機（8 大本土台語電台） | Android APK (Media3 ExoPlayer) ＋ 網頁 PWA | 收錄領袖、曾文溪、下港之聲、寶島聯播網、快樂高雄、成功、神農、鳳鳴 8 大台語電台，一鍵秒播、快捷列換台、常用置頂與睡前定時 |
+| `projects/taigi-podcast` | 台語好聲電台（優質台語 Podcast） | Android APK ＋ 網頁 PWA | 收錄 8 檔精選優質台語 Podcast（共 2,100+ 集），支援大字體切換、選集播放、自動記錄已播與續播進度、新集數更新提醒、語速與睡前定時，以及快捷列媒體控制 |
 
 ## 自動更新與手動建置
 
