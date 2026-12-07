@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-07T01:14:11Z",
-  "fetchedTs": 1796606051,
+  "fetchedAt": "2026-12-07T09:56:00Z",
+  "fetchedTs": 1796637360,
   "podcastCount": 8,
   "podcasts": [
     {
@@ -226,12 +226,13 @@
       "fallbackRssUrl": null,
       "artworkUrl": "https://files.soundon.fm/1791373452336-2e5dd1fd-2256-4350-99f6-a85231eccd6e.jpeg",
       "accentColor": "#3C6E67",
-      "episodeCount": 64,
-      "latestEpisodeId": "tsophuann_8d469d4bd80f",
-      "latestEpisodeTitle": "【寫予家己的情批】EP10｜最終回｜自由書寫：寫一封情書給自己，聽見內心真實的聲音",
-      "latestPubTs": 1795741201,
-      "latestPubDate": "2026-11-27",
+      "episodeCount": 65,
+      "latestEpisodeId": "tsophuann_631804aced99",
+      "latestEpisodeTitle": "做伴｜【謝冬雲端聚會報名中】脆被盜用驚魂記＆讀者留言時間",
+      "latestPubTs": 1796617658,
+      "latestPubDate": "2026-12-07",
       "recentPubTimestamps": [
+        1796617658,
         1795741201,
         1795696232,
         1795609847,
@@ -240,8 +241,7 @@
         1795350604,
         1795264201,
         1795177855,
-        1795091446,
-        1795005045
+        1795091446
       ]
     }
   ]
