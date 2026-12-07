@@ -298,6 +298,20 @@ class MainActivity : AppCompatActivity() {
         }
 
         @JavascriptInterface
+        fun setSleepTimer(minutes: Int) {
+            runOnUiThread {
+                val intent = Intent(this@MainActivity, AudioKeepAliveService::class.java).apply {
+                    action = AudioKeepAliveService.ACTION_SET_SLEEP_TIMER
+                    putExtra(AudioKeepAliveService.EXTRA_SLEEP_MINUTES, minutes)
+                }
+                try {
+                    startService(intent)
+                } catch (_: Exception) {
+                }
+            }
+        }
+
+        @JavascriptInterface
         fun openExternalUrl(url: String) {
             runOnUiThread {
                 openInExternalBrowser(url)

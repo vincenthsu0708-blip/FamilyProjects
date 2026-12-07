@@ -1,25 +1,25 @@
 {
   "hubTitle": "家人專用應用程式中心｜FamilyProjects",
-  "updatedAt": "2026-12-07T02:39:14Z",
+  "updatedAt": "2026-12-07T03:49:42Z",
   "apps": [
     {
       "id": "taigi_podcast",
       "name": "台語好聲電台（給家人的台語 Podcast）",
-      "version": "1.1.0",
-      "summary": "精選 8 檔優質台語 Podcast（共 2162 集），支援選集播放、自動記錄已播與續播進度、新集數更新提醒、語速調整與睡前定時。",
+      "version": "1.1.1",
+      "summary": "精選 8 檔優質台語 Podcast（共 2163 集），支援選集播放、自動記錄已播與續播進度、新集數更新提醒、語速調整與睡前定時。",
       "webAppUrl": "./app/",
       "apk": {
-        "filename": "TaigiPodcast_v1.1.0.apk",
-        "path": "./downloads/taigi_podcast/TaigiPodcast_v1.1.0.apk",
-        "version": "1.1.0",
-        "versionCode": 2,
-        "sizeBytes": 4075346,
-        "sha256": "789665d8114df302069ff838b7aacb63258541188ead3d867d016292aa647ac3",
+        "filename": "TaigiPodcast_v1.1.1.apk",
+        "path": "./downloads/taigi_podcast/TaigiPodcast_v1.1.1.apk",
+        "version": "1.1.1",
+        "versionCode": 3,
+        "sizeBytes": 4077818,
+        "sha256": "94cdc9610e8f115bd5837e480311938c81353a67290f8768deea82197c62e3f0",
         "minAndroid": "Android 7.0+ (API 24+)",
-        "updatedAt": "2026-12-07T02:39:14Z"
+        "updatedAt": "2026-12-07T03:49:42Z"
       },
       "podcastCount": 8,
-      "totalEpisodes": 2162,
+      "totalEpisodes": 2163,
       "features": [
         "大字體三段切換（標準／大字／特大，依手機解析度自適應）",
         "點進節目選集播放，支援「最新優先」或「從第 1 集開始聽」",
@@ -31,18 +31,18 @@
     {
       "id": "taigi_radio",
       "name": "台語直播收音機（8 大本土台語電台）",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "summary": "精選 8 大南台灣與本土台語廣播電台（領袖、曾文溪、下港之聲、寶島主人、快樂高雄、成功、神農、鳳鳴），點一下即刻收聽現場直播。",
       "webAppUrl": "./radio/",
       "apk": {
-        "filename": "TaigiRadio_v1.0.0.apk",
-        "path": "./downloads/taigi_radio/TaigiRadio_v1.0.0.apk",
-        "version": "1.0.0",
-        "versionCode": 1,
-        "sizeBytes": 6648652,
-        "sha256": "310683d5393b53d549e04b53d99399b7d34cc4b2fa5f1f1b0bfaf5825e747f46",
+        "filename": "TaigiRadio_v1.0.1.apk",
+        "path": "./downloads/taigi_radio/TaigiRadio_v1.0.1.apk",
+        "version": "1.0.1",
+        "versionCode": 2,
+        "sizeBytes": 6650476,
+        "sha256": "674965af1bcb8f5375398ac99669caaf45dfad366af547030f8847844abece18",
         "minAndroid": "Android 7.0+ (API 24+)",
-        "updatedAt": "2026-12-07T02:39:14Z"
+        "updatedAt": "2026-12-07T03:49:42Z"
       },
       "stationCount": 8,
       "features": [

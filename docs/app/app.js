@@ -1219,6 +1219,17 @@
   }
 
   // ========== Sleep Timer ==========
+  function clearSleepTimerUi() {
+    clearInterval(sleepIntervalId);
+    sleepIntervalId = null;
+    sleepMode = 'off';
+    sleepEndMs = 0;
+    el.sleepCountdown.textContent = '';
+    Array.from(el.sleepGroup.querySelectorAll('.pill-opt')).forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.sleep === 'off');
+    });
+  }
+
   function setSleepTimer(mode) {
     clearInterval(sleepIntervalId);
     sleepIntervalId = null;
@@ -1229,13 +1240,21 @@
       btn.classList.toggle('active', btn.dataset.sleep === String(mode));
     });
 
+    const syncNativeTimer = (mins) => {
+      if (isAndroidApp && window.AndroidBridge && typeof window.AndroidBridge.setSleepTimer === 'function') {
+        try { window.AndroidBridge.setSleepTimer(mins); } catch {}
+      }
+    };
+
     if (mode === 'off') {
       el.sleepCountdown.textContent = '';
+      syncNativeTimer(0);
       return;
     }
 
     if (mode === 'episode') {
       el.sleepCountdown.textContent = '（播完這集自動停）';
+      syncNativeTimer(0);
       showToast('已設定：播完這集後自動停止');
       return;
     }
@@ -1243,18 +1262,17 @@
     const mins = parseInt(mode, 10);
     if (!mins) return;
     sleepEndMs = Date.now() + mins * 60 * 1000;
+    // Schedule native Android service timer so playback stops accurately even with screen off
+    syncNativeTimer(mins);
+
     const tick = () => {
       const remMs = sleepEndMs - Date.now();
       if (remMs <= 0) {
-        clearInterval(sleepIntervalId);
-        sleepIntervalId = null;
-        sleepMode = 'off';
-        el.audio.pause();
-        el.sleepCountdown.textContent = '';
-        Array.from(el.sleepGroup.querySelectorAll('.pill-opt')).forEach((btn) => {
-          btn.classList.toggle('active', btn.dataset.sleep === 'off');
-        });
-        showToast('定時時間到，已為您暫停播放，晚安！', 4000);
+        clearSleepTimerUi();
+        if (!isAndroidApp) {
+          el.audio.pause();
+          showToast('定時時間到，已為您暫停播放，晚安！', 4000);
+        }
         return;
       }
       const remMin = Math.ceil(remMs / 60000);
@@ -1641,6 +1659,12 @@
           }
           break;
         }
+        case 'sleep_stop':
+          clearSleepTimerUi();
+          el.audio.pause();
+          savePlaybackProgress(false);
+          showToast('定時時間到，已為您暫停播放，晚安！', 4000);
+          break;
         default:
           break;
       }
@@ -1650,7 +1674,7 @@
   // ========== Boot ==========
   function init() {
     if (isAndroidApp && el.linkFamilyHub) {
-      el.linkFamilyHub.parentElement.innerHTML = '台語好聲電台 Android 版 v1.1.0';
+      el.linkFamilyHub.parentElement.innerHTML = '台語好聲電台 Android 版 v1.1.1';
     }
     applyFontSize(state.fontSize);
     applyPlaybackRate(state.playbackRate);

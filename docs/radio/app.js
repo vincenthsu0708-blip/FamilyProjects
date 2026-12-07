@@ -442,6 +442,17 @@
     }
   };
 
+  window.__onRadioSleepTimerExpired = () => {
+    clearInterval(sleepIntervalId);
+    sleepIntervalId = null;
+    sleepEndMs = 0;
+    el.sleepCountdown.textContent = '';
+    Array.from(el.sleepGroup.querySelectorAll('.pill-opt')).forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.sleep === 'off');
+    });
+    showToast('定時時間到，已為您關閉收音機，晚安！', 4000);
+  };
+
   // ========== Player Sheet ==========
   function openPlayerSheet() {
     if (!currentStationId) return;
@@ -467,6 +478,9 @@
 
     if (mode === 'off') {
       el.sleepCountdown.textContent = '';
+      if (isAndroidNative && typeof window.AndroidRadioBridge.setSleepTimer === 'function') {
+        try { window.AndroidRadioBridge.setSleepTimer(0); } catch {}
+      }
       return;
     }
 
@@ -474,17 +488,25 @@
     if (!mins) return;
     sleepEndMs = Date.now() + mins * 60 * 1000;
 
+    // Schedule native Android service timer so playback stops on time even when screen is off
+    if (isAndroidNative && typeof window.AndroidRadioBridge.setSleepTimer === 'function') {
+      try { window.AndroidRadioBridge.setSleepTimer(mins); } catch {}
+    }
+
     const tick = () => {
       const remMs = sleepEndMs - Date.now();
       if (remMs <= 0) {
         clearInterval(sleepIntervalId);
         sleepIntervalId = null;
+        sleepEndMs = 0;
         el.sleepCountdown.textContent = '';
         Array.from(el.sleepGroup.querySelectorAll('.pill-opt')).forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.sleep === 'off');
         });
-        pausePlayback();
-        showToast('定時時間到，已為您關閉收音機，晚安！', 4000);
+        if (!isAndroidNative) {
+          pausePlayback();
+          showToast('定時時間到，已為您關閉收音機，晚安！', 4000);
+        }
         return;
       }
       el.sleepCountdown.textContent = `（剩約 ${Math.ceil(remMs / 60000)} 分鐘）`;
@@ -613,7 +635,7 @@
     if (isAndroidNative) {
       el.modePill.textContent = '原生音訊引擎・8 台全數一鍵秒播';
       if (el.linkFamilyHub) {
-        el.linkFamilyHub.parentElement.innerHTML = '台語直播收音機 Android 版 v1.0.0';
+        el.linkFamilyHub.parentElement.innerHTML = '台語直播收音機 Android 版 v1.0.1';
       }
     } else {
       el.modePill.textContent = '網頁版收聽（安裝 APK 可全數背景直連）';

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'taigi-podcast-shell-v2';
+const CACHE_NAME = 'taigi-podcast-shell-v3';
 const SHELL_ASSETS = [
   './',
   './index.html',

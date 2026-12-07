@@ -128,6 +128,17 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        RadioPlaybackService.sleepExpiredListener = {
+            runOnUiThread {
+                if (!isDestroyed) {
+                    webView.evaluateJavascript(
+                        "window.__onRadioSleepTimerExpired && window.__onRadioSleepTimerExpired();",
+                        null
+                    )
+                }
+            }
+        }
+
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 webView.evaluateJavascript(
@@ -166,6 +177,7 @@ class MainActivity : AppCompatActivity() {
     override fun onDestroy() {
         RadioPlaybackService.stateListener = null
         RadioPlaybackService.mediaActionListener = null
+        RadioPlaybackService.sleepExpiredListener = null
         try {
             stopService(Intent(this, RadioPlaybackService::class.java))
         } catch (_: Exception) {
@@ -218,6 +230,20 @@ class MainActivity : AppCompatActivity() {
             runOnUiThread {
                 val intent = Intent(this@MainActivity, RadioPlaybackService::class.java).apply {
                     action = RadioPlaybackService.ACTION_PAUSE
+                }
+                try {
+                    startService(intent)
+                } catch (_: Exception) {
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun setSleepTimer(minutes: Int) {
+            runOnUiThread {
+                val intent = Intent(this@MainActivity, RadioPlaybackService::class.java).apply {
+                    action = RadioPlaybackService.ACTION_SET_SLEEP_TIMER
+                    putExtra(RadioPlaybackService.EXTRA_SLEEP_MINUTES, minutes)
                 }
                 try {
                     startService(intent)

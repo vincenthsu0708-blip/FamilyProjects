@@ -10,8 +10,13 @@ import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioManager
 import android.os.Build
+import android.os.Handler
 import android.os.IBinder
+import android.os.Looper
 import android.os.PowerManager
 import android.support.v4.media.MediaMetadataCompat
 import android.support.v4.media.session.MediaSessionCompat
@@ -26,12 +31,14 @@ import java.util.concurrent.Executors
  * Spotify-style Foreground Media Playback Service:
  * - Exposes a real MediaSessionCompat + MediaStyle notification in Android Quick Settings & Lock Screen
  * - Shows podcast cover art, episode title, show name, live progress scrubber, and Previous / Play-Pause / Next controls
+ * - Native sleep timer that stops audio accurately even when screen is off
  * - Keeps WebView audio alive when the screen is turned off
  */
 class AudioKeepAliveService : Service() {
 
     private var wakeLock: PowerManager.WakeLock? = null
     private lateinit var mediaSession: MediaSessionCompat
+    private val mainHandler = Handler(Looper.getMainLooper())
     private val artworkExecutor = Executors.newSingleThreadExecutor()
 
     private var currentTitle: String = "台語好聲電台"
@@ -43,6 +50,14 @@ class AudioKeepAliveService : Service() {
     private var currentDurMs: Long = 0L
     private var currentRate: Float = 1.0f
 
+    private val sleepStopRunnable = Runnable {
+        mediaActionListener?.invoke("sleep_stop", 0.0)
+        forcePauseViaAudioFocus()
+        currentIsPlaying = false
+        updateMediaSessionState()
+        postOrUpdateNotification()
+    }
+
     companion object {
         private const val CHANNEL_ID = "taigi_podcast_playback"
         private const val NOTIF_ID = 2026
@@ -51,6 +66,7 @@ class AudioKeepAliveService : Service() {
         const val ACTION_PREV = "com.familyprojects.taigipodcast.ACTION_PREV"
         const val ACTION_PLAY_PAUSE = "com.familyprojects.taigipodcast.ACTION_PLAY_PAUSE"
         const val ACTION_NEXT = "com.familyprojects.taigipodcast.ACTION_NEXT"
+        const val ACTION_SET_SLEEP_TIMER = "com.familyprojects.taigipodcast.ACTION_SET_SLEEP_TIMER"
 
         const val EXTRA_IS_PLAYING = "extra_is_playing"
         const val EXTRA_TITLE = "extra_title"
@@ -59,6 +75,7 @@ class AudioKeepAliveService : Service() {
         const val EXTRA_POS_MS = "extra_pos_ms"
         const val EXTRA_DUR_MS = "extra_dur_ms"
         const val EXTRA_RATE = "extra_rate"
+        const val EXTRA_SLEEP_MINUTES = "extra_sleep_minutes"
 
         @Volatile
         var mediaActionListener: ((action: String, seekSec: Double) -> Unit)? = null
@@ -119,6 +136,14 @@ class AudioKeepAliveService : Service() {
                 mediaActionListener?.invoke("next", 0.0)
                 return START_NOT_STICKY
             }
+            ACTION_SET_SLEEP_TIMER -> {
+                val mins = intent.getIntExtra(EXTRA_SLEEP_MINUTES, 0)
+                mainHandler.removeCallbacks(sleepStopRunnable)
+                if (mins > 0) {
+                    mainHandler.postDelayed(sleepStopRunnable, mins * 60_000L)
+                }
+                return START_NOT_STICKY
+            }
         }
 
         if (intent != null) {
@@ -143,6 +168,7 @@ class AudioKeepAliveService : Service() {
     }
 
     override fun onDestroy() {
+        mainHandler.removeCallbacks(sleepStopRunnable)
         releaseWakeLock()
         artworkExecutor.shutdownNow()
         try {
@@ -151,6 +177,37 @@ class AudioKeepAliveService : Service() {
         } catch (_: Exception) {
         }
         super.onDestroy()
+    }
+
+    private fun forcePauseViaAudioFocus() {
+        try {
+            val am = getSystemService(Context.AUDIO_SERVICE) as? AudioManager ?: return
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                val req = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
+                    .setAudioAttributes(
+                        AudioAttributes.Builder()
+                            .setUsage(AudioAttributes.USAGE_MEDIA)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                            .build()
+                    )
+                    .setOnAudioFocusChangeListener { }
+                    .build()
+                am.requestAudioFocus(req)
+                mainHandler.postDelayed({
+                    try { am.abandonAudioFocusRequest(req) } catch (_: Exception) {}
+                }, 350L)
+            } else {
+                @Suppress("DEPRECATION")
+                val listener = AudioManager.OnAudioFocusChangeListener { }
+                @Suppress("DEPRECATION")
+                am.requestAudioFocus(listener, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN)
+                mainHandler.postDelayed({
+                    @Suppress("DEPRECATION")
+                    try { am.abandonAudioFocus(listener) } catch (_: Exception) {}
+                }, 350L)
+            }
+        } catch (_: Exception) {
+        }
     }
 
     private fun loadArtworkAsync(urlStr: String) {

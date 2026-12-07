@@ -11,8 +11,11 @@ import android.content.pm.ServiceInfo
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Build
+import android.os.Handler
 import android.os.IBinder
+import android.os.Looper
 import android.os.PowerManager
+import android.os.SystemClock
 import android.support.v4.media.MediaMetadataCompat
 import android.support.v4.media.session.MediaSessionCompat
 import android.support.v4.media.session.PlaybackStateCompat
@@ -40,12 +43,14 @@ import javax.net.ssl.X509TrustManager
  * - Plays AAC, MP3, OGG, HLS over HTTPS & HTTP, following Revma 302 redirects automatically
  * - Handles self-signed certificate for Fengming Radio (am1161.ddns.net / am981.ddns.net)
  * - Auto-failover to fallbackStreamUrl on primary stream error
+ * - Native sleep timer that stops ExoPlayer accurately even when screen is locked
  * - Exposes Spotify-style MediaSessionCompat + MediaStyle notification (Previous / Play-Pause / Next)
  */
 class RadioPlaybackService : Service() {
 
     private lateinit var player: ExoPlayer
     private lateinit var mediaSession: MediaSessionCompat
+    private val mainHandler = Handler(Looper.getMainLooper())
     private var wakeLock: PowerManager.WakeLock? = null
     private var appIconBitmap: Bitmap? = null
 
@@ -58,6 +63,13 @@ class RadioPlaybackService : Service() {
     private var triedFallback: Boolean = false
     private var currentStatus: String = "idle"
 
+    private var sleepEndElapsedMs: Long = 0L
+    private val sleepStopRunnable = Runnable {
+        sleepEndElapsedMs = 0L
+        pauseInternal()
+        sleepExpiredListener?.invoke()
+    }
+
     companion object {
         private const val CHANNEL_ID = "taigi_radio_playback"
         private const val NOTIF_ID = 2036
@@ -67,6 +79,7 @@ class RadioPlaybackService : Service() {
         const val ACTION_PLAY_PAUSE = "com.familyprojects.taigiradio.ACTION_PLAY_PAUSE"
         const val ACTION_PREV = "com.familyprojects.taigiradio.ACTION_PREV"
         const val ACTION_NEXT = "com.familyprojects.taigiradio.ACTION_NEXT"
+        const val ACTION_SET_SLEEP_TIMER = "com.familyprojects.taigiradio.ACTION_SET_SLEEP_TIMER"
 
         const val EXTRA_STATION_ID = "extra_station_id"
         const val EXTRA_NAME = "extra_name"
@@ -74,6 +87,7 @@ class RadioPlaybackService : Service() {
         const val EXTRA_REGION = "extra_region"
         const val EXTRA_STREAM_URL = "extra_stream_url"
         const val EXTRA_FALLBACK_URL = "extra_fallback_url"
+        const val EXTRA_SLEEP_MINUTES = "extra_sleep_minutes"
 
         private val SELF_SIGNED_RADIO_HOSTS = setOf(
             "am1161.ddns.net",
@@ -85,6 +99,9 @@ class RadioPlaybackService : Service() {
 
         @Volatile
         var mediaActionListener: ((action: String) -> Unit)? = null
+
+        @Volatile
+        var sleepExpiredListener: (() -> Unit)? = null
     }
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -206,11 +223,17 @@ class RadioPlaybackService : Service() {
             ACTION_NEXT -> {
                 mediaActionListener?.invoke("next")
             }
+            ACTION_SET_SLEEP_TIMER -> {
+                val mins = intent.getIntExtra(EXTRA_SLEEP_MINUTES, 0)
+                scheduleSleepTimer(mins)
+            }
         }
         return START_NOT_STICKY
     }
 
     override fun onDestroy() {
+        mainHandler.removeCallbacks(sleepStopRunnable)
+        sleepEndElapsedMs = 0L
         releaseWakeLock()
         try {
             player.release()
@@ -222,6 +245,17 @@ class RadioPlaybackService : Service() {
         } catch (_: Exception) {
         }
         super.onDestroy()
+    }
+
+    private fun scheduleSleepTimer(minutes: Int) {
+        mainHandler.removeCallbacks(sleepStopRunnable)
+        if (minutes <= 0) {
+            sleepEndElapsedMs = 0L
+            return
+        }
+        val delayMs = minutes * 60_000L
+        sleepEndElapsedMs = SystemClock.elapsedRealtime() + delayMs
+        mainHandler.postDelayed(sleepStopRunnable, delayMs)
     }
 
     private fun startStreamUrl(url: String) {
