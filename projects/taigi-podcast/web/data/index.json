@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-08T02:59:29Z",
-  "fetchedTs": 1796698769,
+  "fetchedAt": "2026-12-08T19:33:24Z",
+  "fetchedTs": 1796758404,
   "podcastCount": 8,
   "podcasts": [
     {
@@ -136,12 +136,13 @@
       "fallbackRssUrl": null,
       "artworkUrl": "https://files.soundon.fm/1784691221220-f51e465c-156c-44ed-b5d5-331619b43dd5.jpeg",
       "accentColor": "#C46A1D",
-      "episodeCount": 1113,
-      "latestEpisodeId": "smile_taiwanese_b4e8ecc45b88",
-      "latestEpisodeTitle": "EP1114-23歲美女新人上班60天就閃辭！離職理由曝光，人事部長看傻眼 | 韓國八旬翁生吞活章魚釀悲劇！疑遭吸盤堵住呼吸道，窒息身亡",
-      "latestPubTs": 1796644800,
-      "latestPubDate": "2026-12-07",
+      "episodeCount": 1114,
+      "latestEpisodeId": "smile_taiwanese_553edc5d5794",
+      "latestEpisodeTitle": "EP1115-人要想開，就像不倒翁一樣│當個優雅的老人",
+      "latestPubTs": 1796731200,
+      "latestPubDate": "2026-12-08",
       "recentPubTimestamps": [
+        1796731200,
         1796644800,
         1796558400,
         1796472000,
@@ -150,8 +151,7 @@
         1796212800,
         1796126400,
         1796040000,
-        1795960800,
-        1795874400
+        1795960800
       ]
     },
     {
@@ -228,7 +228,7 @@
       "accentColor": "#3C6E67",
       "episodeCount": 65,
       "latestEpisodeId": "tsophuann_631804aced99",
-      "latestEpisodeTitle": "做伴｜【謝冬雲端聚會報名中】脆被盜用驚魂記＆讀者留言時間",
+      "latestEpisodeTitle": "做伴｜【謝冬雲端聚會報名中】脆被盜用驚魂記＆回覆讀者留言之一",
       "latestPubTs": 1796617658,
       "latestPubDate": "2026-12-07",
       "recentPubTimestamps": [
