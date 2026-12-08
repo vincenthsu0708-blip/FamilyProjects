@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-07T09:56:00Z",
-  "fetchedTs": 1796637360,
+  "fetchedAt": "2026-12-08T02:59:29Z",
+  "fetchedTs": 1796698769,
   "podcastCount": 8,
   "podcasts": [
     {
@@ -136,12 +136,13 @@
       "fallbackRssUrl": null,
       "artworkUrl": "https://files.soundon.fm/1784691221220-f51e465c-156c-44ed-b5d5-331619b43dd5.jpeg",
       "accentColor": "#C46A1D",
-      "episodeCount": 1112,
-      "latestEpisodeId": "smile_taiwanese_bc42a80182a8",
-      "latestEpisodeTitle": "EP1113-台語佛典故事【拜佛禮佛人人平等】",
-      "latestPubTs": 1796558400,
-      "latestPubDate": "2026-12-06",
+      "episodeCount": 1113,
+      "latestEpisodeId": "smile_taiwanese_b4e8ecc45b88",
+      "latestEpisodeTitle": "EP1114-23歲美女新人上班60天就閃辭！離職理由曝光，人事部長看傻眼 | 韓國八旬翁生吞活章魚釀悲劇！疑遭吸盤堵住呼吸道，窒息身亡",
+      "latestPubTs": 1796644800,
+      "latestPubDate": "2026-12-07",
       "recentPubTimestamps": [
+        1796644800,
         1796558400,
         1796472000,
         1796385600,
@@ -150,8 +151,7 @@
         1796126400,
         1796040000,
         1795960800,
-        1795874400,
-        1795780800
+        1795874400
       ]
     },
     {
