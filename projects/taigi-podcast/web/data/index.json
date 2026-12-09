@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-08T19:33:24Z",
-  "fetchedTs": 1796758404,
+  "fetchedAt": "2026-12-09T12:49:12Z",
+  "fetchedTs": 1796820552,
   "podcastCount": 8,
   "podcasts": [
     {
@@ -46,12 +46,13 @@
       "fallbackRssUrl": null,
       "artworkUrl": "https://files.soundon.fm/1795766056289-334e79b2-c89d-4a44-bcb4-0ce77a70d99d.jpeg",
       "accentColor": "#2F6B4F",
-      "episodeCount": 333,
-      "latestEpisodeId": "park_taigi_7c982b68cdbf",
-      "latestEpisodeTitle": "EP334 啪客在地人：用文字連結世界，用閱讀創造嘉義新風景 Feat：文字、Podcast創作者 嘉義閱讀人讀書會共同創辦人Grace",
-      "latestPubTs": 1796443200,
-      "latestPubDate": "2026-12-05",
+      "episodeCount": 334,
+      "latestEpisodeId": "park_taigi_a0520b9fd356",
+      "latestEpisodeTitle": "EP335 啪客在地人：《掌中乾坤．戲說古都》—從創團到鍘美藝術節 Feat：古都木偶劇團 黃冠維 團長 （主理人）",
+      "latestPubTs": 1796788802,
+      "latestPubDate": "2026-12-09",
       "recentPubTimestamps": [
+        1796788802,
         1796443200,
         1796186254,
         1795838400,
@@ -60,8 +61,7 @@
         1794631706,
         1793940073,
         1793419200,
-        1793160000,
-        1792814400
+        1793160000
       ]
     },
     {
@@ -136,12 +136,13 @@
       "fallbackRssUrl": null,
       "artworkUrl": "https://files.soundon.fm/1784691221220-f51e465c-156c-44ed-b5d5-331619b43dd5.jpeg",
       "accentColor": "#C46A1D",
-      "episodeCount": 1114,
-      "latestEpisodeId": "smile_taiwanese_553edc5d5794",
-      "latestEpisodeTitle": "EP1115-人要想開，就像不倒翁一樣│當個優雅的老人",
-      "latestPubTs": 1796731200,
-      "latestPubDate": "2026-12-08",
+      "episodeCount": 1115,
+      "latestEpisodeId": "smile_taiwanese_65af101496ee",
+      "latestEpisodeTitle": "EP1116-金包里大路(魚路古道)",
+      "latestPubTs": 1796817600,
+      "latestPubDate": "2026-12-09",
       "recentPubTimestamps": [
+        1796817600,
         1796731200,
         1796644800,
         1796558400,
@@ -150,8 +151,7 @@
         1796299200,
         1796212800,
         1796126400,
-        1796040000,
-        1795960800
+        1796040000
       ]
     },
     {
