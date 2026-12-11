@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-11T00:13:50Z",
-  "fetchedTs": 1796948030,
+  "fetchedAt": "2026-12-11T16:27:10Z",
+  "fetchedTs": 1797006430,
   "podcastCount": 8,
   "podcasts": [
     {
@@ -136,12 +136,13 @@
       "fallbackRssUrl": null,
       "artworkUrl": "https://files.soundon.fm/1784691221220-f51e465c-156c-44ed-b5d5-331619b43dd5.jpeg",
       "accentColor": "#C46A1D",
-      "episodeCount": 1116,
-      "latestEpisodeId": "smile_taiwanese_6024c9ede595",
-      "latestEpisodeTitle": "EP1117-鐵質的重要性 | 睡眠品質不好的問題",
-      "latestPubTs": 1796904000,
-      "latestPubDate": "2026-12-10",
+      "episodeCount": 1117,
+      "latestEpisodeId": "smile_taiwanese_613e79bd3f70",
+      "latestEpisodeTitle": "EP1118-新北建案旁民宅磚牆倒塌！3名工人遭活埋 救出送醫仍宣告不治 | 屏東貴金屬董座命案破案！離職員工行竊失風 竟殘忍虐殺、捆綁棄屍",
+      "latestPubTs": 1796990400,
+      "latestPubDate": "2026-12-11",
       "recentPubTimestamps": [
+        1796990400,
         1796904000,
         1796817600,
         1796731200,
@@ -150,8 +151,7 @@
         1796472000,
         1796385600,
         1796299200,
-        1796212800,
-        1796126400
+        1796212800
       ]
     },
     {
