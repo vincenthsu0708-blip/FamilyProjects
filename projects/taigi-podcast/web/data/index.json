@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-10T04:11:10Z",
-  "fetchedTs": 1796875870,
+  "fetchedAt": "2026-12-11T00:13:50Z",
+  "fetchedTs": 1796948030,
   "podcastCount": 8,
   "podcasts": [
     {
@@ -106,12 +106,13 @@
       "fallbackRssUrl": null,
       "artworkUrl": "https://image.firstory-cdn.me/Avatar/cl8oe9rc203z901ws33qad0l3/1774463663754.jpg",
       "accentColor": "#1E607A",
-      "episodeCount": 262,
-      "latestEpisodeId": "pts_taigi_75ad9a2faa08",
-      "latestEpisodeTitle": "S6EP37-出名人請借問-是按怎有想法煞講袂出來？｜江鵝講人類圖2",
-      "latestPubTs": 1796281335,
-      "latestPubDate": "2026-12-03",
+      "episodeCount": 263,
+      "latestEpisodeId": "pts_taigi_0b7d8226b2ef",
+      "latestEpisodeTitle": "S6EP38-小編聽你講45",
+      "latestPubTs": 1796887923,
+      "latestPubDate": "2026-12-10",
       "recentPubTimestamps": [
+        1796887923,
         1796281335,
         1795678327,
         1795072377,
@@ -120,8 +121,7 @@
         1793257323,
         1792652595,
         1792047738,
-        1791442945,
-        1790839924
+        1791442945
       ]
     },
     {
@@ -136,12 +136,13 @@
       "fallbackRssUrl": null,
       "artworkUrl": "https://files.soundon.fm/1784691221220-f51e465c-156c-44ed-b5d5-331619b43dd5.jpeg",
       "accentColor": "#C46A1D",
-      "episodeCount": 1115,
-      "latestEpisodeId": "smile_taiwanese_65af101496ee",
-      "latestEpisodeTitle": "EP1116-金包里大路(魚路古道)",
-      "latestPubTs": 1796817600,
-      "latestPubDate": "2026-12-09",
+      "episodeCount": 1116,
+      "latestEpisodeId": "smile_taiwanese_6024c9ede595",
+      "latestEpisodeTitle": "EP1117-鐵質的重要性 | 睡眠品質不好的問題",
+      "latestPubTs": 1796904000,
+      "latestPubDate": "2026-12-10",
       "recentPubTimestamps": [
+        1796904000,
         1796817600,
         1796731200,
         1796644800,
@@ -150,8 +151,7 @@
         1796385600,
         1796299200,
         1796212800,
-        1796126400,
-        1796040000
+        1796126400
       ]
     },
     {
