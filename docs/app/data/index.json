@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-11T16:27:10Z",
-  "fetchedTs": 1797006430,
+  "fetchedAt": "2026-12-12T10:08:42Z",
+  "fetchedTs": 1797070122,
   "podcastCount": 8,
   "podcasts": [
     {
@@ -46,12 +46,13 @@
       "fallbackRssUrl": null,
       "artworkUrl": "https://files.soundon.fm/1795766056289-334e79b2-c89d-4a44-bcb4-0ce77a70d99d.jpeg",
       "accentColor": "#2F6B4F",
-      "episodeCount": 334,
-      "latestEpisodeId": "park_taigi_a0520b9fd356",
-      "latestEpisodeTitle": "EP335 啪客在地人：《掌中乾坤．戲說古都》—從創團到鍘美藝術節 Feat：古都木偶劇團 黃冠維 團長 （主理人）",
-      "latestPubTs": 1796788802,
-      "latestPubDate": "2026-12-09",
+      "episodeCount": 335,
+      "latestEpisodeId": "park_taigi_20b66300c8bc",
+      "latestEpisodeTitle": "EP336 啪客在地人：從一格藥櫃到一種生活：盧永盛的漢方傳承與創新人生 Feat：：永興中藥行創辦人 台灣漢方創藝發展協會 創辦人 盧永盛",
+      "latestPubTs": 1797048000,
+      "latestPubDate": "2026-12-12",
       "recentPubTimestamps": [
+        1797048000,
         1796788802,
         1796443200,
         1796186254,
@@ -60,8 +61,7 @@
         1795234900,
         1794631706,
         1793940073,
-        1793419200,
-        1793160000
+        1793419200
       ]
     },
     {
