@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-13T05:14:48Z",
-  "fetchedTs": 1797138888,
+  "fetchedAt": "2026-12-13T22:53:19Z",
+  "fetchedTs": 1797202399,
   "podcastCount": 8,
   "podcasts": [
     {
@@ -136,12 +136,13 @@
       "fallbackRssUrl": null,
       "artworkUrl": "https://files.soundon.fm/1784691221220-f51e465c-156c-44ed-b5d5-331619b43dd5.jpeg",
       "accentColor": "#C46A1D",
-      "episodeCount": 1118,
-      "latestEpisodeId": "smile_taiwanese_a231b9f94936",
-      "latestEpisodeTitle": "EP1119-幫助別人就是幫助自己 | 有仙骨的人真是天選之人嗎",
-      "latestPubTs": 1797084000,
-      "latestPubDate": "2026-12-12",
+      "episodeCount": 1119,
+      "latestEpisodeId": "smile_taiwanese_b2b67a7b0330",
+      "latestEpisodeTitle": "EP1120-台語佛典故事【如是因如是果】",
+      "latestPubTs": 1797163200,
+      "latestPubDate": "2026-12-13",
       "recentPubTimestamps": [
+        1797163200,
         1797084000,
         1796990400,
         1796904000,
@@ -150,8 +151,7 @@
         1796644800,
         1796558400,
         1796472000,
-        1796385600,
-        1796299200
+        1796385600
       ]
     },
     {
@@ -226,12 +226,13 @@
       "fallbackRssUrl": null,
       "artworkUrl": "https://files.soundon.fm/1791373452336-2e5dd1fd-2256-4350-99f6-a85231eccd6e.jpeg",
       "accentColor": "#3C6E67",
-      "episodeCount": 65,
-      "latestEpisodeId": "tsophuann_631804aced99",
-      "latestEpisodeTitle": "做伴｜【謝冬雲端聚會報名中】脆被盜用驚魂記＆回覆讀者留言之一",
-      "latestPubTs": 1796617658,
-      "latestPubDate": "2026-12-07",
+      "episodeCount": 66,
+      "latestEpisodeId": "tsophuann_57833e3fd617",
+      "latestEpisodeTitle": "做伴｜【謝冬雲端聚會】回覆讀者留言之二",
+      "latestPubTs": 1797143454,
+      "latestPubDate": "2026-12-13",
       "recentPubTimestamps": [
+        1797143454,
         1796617658,
         1795741201,
         1795696232,
@@ -240,8 +241,7 @@
         1795437032,
         1795350604,
         1795264201,
-        1795177855,
-        1795091446
+        1795177855
       ]
     }
   ]
