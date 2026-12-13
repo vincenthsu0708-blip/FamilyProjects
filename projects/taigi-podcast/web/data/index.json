@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-12T10:08:42Z",
-  "fetchedTs": 1797070122,
+  "fetchedAt": "2026-12-13T05:14:48Z",
+  "fetchedTs": 1797138888,
   "podcastCount": 8,
   "podcasts": [
     {
@@ -136,12 +136,13 @@
       "fallbackRssUrl": null,
       "artworkUrl": "https://files.soundon.fm/1784691221220-f51e465c-156c-44ed-b5d5-331619b43dd5.jpeg",
       "accentColor": "#C46A1D",
-      "episodeCount": 1117,
-      "latestEpisodeId": "smile_taiwanese_613e79bd3f70",
-      "latestEpisodeTitle": "EP1118-新北建案旁民宅磚牆倒塌！3名工人遭活埋 救出送醫仍宣告不治 | 屏東貴金屬董座命案破案！離職員工行竊失風 竟殘忍虐殺、捆綁棄屍",
-      "latestPubTs": 1796990400,
-      "latestPubDate": "2026-12-11",
+      "episodeCount": 1118,
+      "latestEpisodeId": "smile_taiwanese_a231b9f94936",
+      "latestEpisodeTitle": "EP1119-幫助別人就是幫助自己 | 有仙骨的人真是天選之人嗎",
+      "latestPubTs": 1797084000,
+      "latestPubDate": "2026-12-12",
       "recentPubTimestamps": [
+        1797084000,
         1796990400,
         1796904000,
         1796817600,
@@ -150,8 +151,7 @@
         1796558400,
         1796472000,
         1796385600,
-        1796299200,
-        1796212800
+        1796299200
       ]
     },
     {
