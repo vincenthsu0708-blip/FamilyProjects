@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-14T15:41:17Z",
-  "fetchedTs": 1797262877,
+  "fetchedAt": "2026-12-15T14:41:46Z",
+  "fetchedTs": 1797345706,
   "podcastCount": 8,
   "podcasts": [
     {
@@ -16,12 +16,13 @@
       "fallbackRssUrl": null,
       "artworkUrl": "https://files.soundon.fm/1787647547246-44baa82f-3ab7-43cd-88ae-ad494d6a9f8c.jpeg",
       "accentColor": "#B8532A",
-      "episodeCount": 126,
-      "latestEpisodeId": "tsengwen_river_drama_69cf6dd84b6d",
-      "latestEpisodeTitle": "阿爸講欲對南洋寄博物館轉來，結果in干焦收著一張紲一張的光批？│戀戀曾文溪【誰是黃欣】台語文學廣播劇第15集 航行中的民俗誌—百年前的南洋生活博物館",
-      "latestPubTs": 1796130000,
-      "latestPubDate": "2026-12-01",
+      "episodeCount": 127,
+      "latestEpisodeId": "tsengwen_river_drama_381c6637197b",
+      "latestEpisodeTitle": "日本殖民政府共原住民當做野蠻民族，佇博物館公開展示in的人形見本？！│戀戀曾文溪【誰是黃欣】台語文學廣播劇第16集 誰才是野蠻人？—台北博物館裡的震撼教育",
+      "latestPubTs": 1797339600,
+      "latestPubDate": "2026-12-15",
       "recentPubTimestamps": [
+        1797339600,
         1796130000,
         1795525200,
         1794920400,
@@ -30,8 +31,7 @@
         1793106000,
         1792504573,
         1791896400,
-        1791291600,
-        1790737641
+        1791291600
       ]
     },
     {
@@ -136,12 +136,13 @@
       "fallbackRssUrl": null,
       "artworkUrl": "https://files.soundon.fm/1784691221220-f51e465c-156c-44ed-b5d5-331619b43dd5.jpeg",
       "accentColor": "#C46A1D",
-      "episodeCount": 1120,
-      "latestEpisodeId": "smile_taiwanese_48359cfd0f4c",
-      "latestEpisodeTitle": "EP1121-約30名菲律賓人疑遭騙赴俄參戰！拍影片求救 盼政府出手協助返國 | 紅果短劇爆震撼彈！平台傳整頓內容 恐有15萬部短劇面臨下架",
-      "latestPubTs": 1797249600,
-      "latestPubDate": "2026-12-14",
+      "episodeCount": 1121,
+      "latestEpisodeId": "smile_taiwanese_39b33f381b59",
+      "latestEpisodeTitle": "EP1122-有失智前兆就醫是愛惜自己與家人 | 人生無常，珍惜當下",
+      "latestPubTs": 1797336000,
+      "latestPubDate": "2026-12-15",
       "recentPubTimestamps": [
+        1797336000,
         1797249600,
         1797163200,
         1797084000,
@@ -150,8 +151,7 @@
         1796817600,
         1796731200,
         1796644800,
-        1796558400,
-        1796472000
+        1796558400
       ]
     },
     {
