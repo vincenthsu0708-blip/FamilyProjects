@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-16T08:56:43Z",
-  "fetchedTs": 1797411403,
+  "fetchedAt": "2026-12-16T21:46:11Z",
+  "fetchedTs": 1797457571,
   "podcastCount": 8,
   "podcasts": [
     {
@@ -136,12 +136,13 @@
       "fallbackRssUrl": null,
       "artworkUrl": "https://files.soundon.fm/1784691221220-f51e465c-156c-44ed-b5d5-331619b43dd5.jpeg",
       "accentColor": "#C46A1D",
-      "episodeCount": 1121,
-      "latestEpisodeId": "smile_taiwanese_39b33f381b59",
-      "latestEpisodeTitle": "EP1122-有失智前兆就醫是愛惜自己與家人 | 人生無常，珍惜當下",
-      "latestPubTs": 1797336000,
-      "latestPubDate": "2026-12-15",
+      "episodeCount": 1122,
+      "latestEpisodeId": "smile_taiwanese_e2473252f1d8",
+      "latestEpisodeTitle": "EP1123-台南江家古厝拍電影的場景 | 水道博物館",
+      "latestPubTs": 1797422400,
+      "latestPubDate": "2026-12-16",
       "recentPubTimestamps": [
+        1797422400,
         1797336000,
         1797249600,
         1797163200,
@@ -150,8 +151,7 @@
         1796904000,
         1796817600,
         1796731200,
-        1796644800,
-        1796558400
+        1796644800
       ]
     },
     {
