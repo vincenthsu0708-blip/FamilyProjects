@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-15T14:41:46Z",
-  "fetchedTs": 1797345706,
+  "fetchedAt": "2026-12-16T08:56:43Z",
+  "fetchedTs": 1797411403,
   "podcastCount": 8,
   "podcasts": [
     {
@@ -46,12 +46,13 @@
       "fallbackRssUrl": null,
       "artworkUrl": "https://files.soundon.fm/1795766056289-334e79b2-c89d-4a44-bcb4-0ce77a70d99d.jpeg",
       "accentColor": "#2F6B4F",
-      "episodeCount": 335,
-      "latestEpisodeId": "park_taigi_20b66300c8bc",
-      "latestEpisodeTitle": "EP336 啪客在地人：從一格藥櫃到一種生活：盧永盛的漢方傳承與創新人生 Feat：：永興中藥行創辦人 台灣漢方創藝發展協會 創辦人 盧永盛",
-      "latestPubTs": 1797048000,
-      "latestPubDate": "2026-12-12",
+      "episodeCount": 336,
+      "latestEpisodeId": "park_taigi_805bfafe5c86",
+      "latestEpisodeTitle": "EP337 啪客在地人：少年入廟埕｜楊庭俊的信仰青春與文化傳承 Feat：少年廟公步步修行 楊庭俊",
+      "latestPubTs": 1797395812,
+      "latestPubDate": "2026-12-16",
       "recentPubTimestamps": [
+        1797395812,
         1797048000,
         1796788802,
         1796443200,
@@ -60,8 +61,7 @@
         1795579200,
         1795234900,
         1794631706,
-        1793940073,
-        1793419200
+        1793940073
       ]
     },
     {
