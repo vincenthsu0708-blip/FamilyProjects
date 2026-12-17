@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-17T07:19:59Z",
-  "fetchedTs": 1797491999,
+  "fetchedAt": "2026-12-17T18:27:25Z",
+  "fetchedTs": 1797532045,
   "podcastCount": 8,
   "podcasts": [
     {
@@ -106,12 +106,13 @@
       "fallbackRssUrl": null,
       "artworkUrl": "https://image.firstory-cdn.me/Avatar/cl8oe9rc203z901ws33qad0l3/1774463663754.jpg",
       "accentColor": "#1E607A",
-      "episodeCount": 263,
-      "latestEpisodeId": "pts_taigi_0b7d8226b2ef",
-      "latestEpisodeTitle": "S6EP38-小編聽你講45",
-      "latestPubTs": 1796887923,
-      "latestPubDate": "2026-12-10",
+      "episodeCount": 264,
+      "latestEpisodeId": "pts_taigi_568b45ed48ad",
+      "latestEpisodeTitle": "S6EP39-有聲音的批信-星座",
+      "latestPubTs": 1797492721,
+      "latestPubDate": "2026-12-17",
       "recentPubTimestamps": [
+        1797492721,
         1796887923,
         1796281335,
         1795678327,
@@ -120,8 +121,7 @@
         1793863513,
         1793257323,
         1792652595,
-        1792047738,
-        1791442945
+        1792047738
       ]
     },
     {
@@ -136,12 +136,13 @@
       "fallbackRssUrl": null,
       "artworkUrl": "https://files.soundon.fm/1784691221220-f51e465c-156c-44ed-b5d5-331619b43dd5.jpeg",
       "accentColor": "#C46A1D",
-      "episodeCount": 1122,
-      "latestEpisodeId": "smile_taiwanese_e2473252f1d8",
-      "latestEpisodeTitle": "EP1123-台南江家古厝拍電影的場景 | 水道博物館",
-      "latestPubTs": 1797422400,
-      "latestPubDate": "2026-12-16",
+      "episodeCount": 1123,
+      "latestEpisodeId": "smile_taiwanese_5c08d8e85d39",
+      "latestEpisodeTitle": "EP1124-感冒很多次代表的徵兆 | 心因性猝死",
+      "latestPubTs": 1797508800,
+      "latestPubDate": "2026-12-17",
       "recentPubTimestamps": [
+        1797508800,
         1797422400,
         1797336000,
         1797249600,
@@ -150,8 +151,7 @@
         1796990400,
         1796904000,
         1796817600,
-        1796731200,
-        1796644800
+        1796731200
       ]
     },
     {
