@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-18T06:38:16Z",
-  "fetchedTs": 1797575896,
+  "fetchedAt": "2026-12-18T13:55:15Z",
+  "fetchedTs": 1797602115,
   "podcastCount": 8,
   "podcasts": [
     {
@@ -136,12 +136,13 @@
       "fallbackRssUrl": null,
       "artworkUrl": "https://files.soundon.fm/1784691221220-f51e465c-156c-44ed-b5d5-331619b43dd5.jpeg",
       "accentColor": "#C46A1D",
-      "episodeCount": 1123,
-      "latestEpisodeId": "smile_taiwanese_5c08d8e85d39",
-      "latestEpisodeTitle": "EP1124-感冒很多次代表的徵兆 | 心因性猝死",
-      "latestPubTs": 1797508800,
-      "latestPubDate": "2026-12-17",
+      "episodeCount": 1124,
+      "latestEpisodeId": "smile_taiwanese_e9c08a5ac554",
+      "latestEpisodeTitle": "EP1125-基隆議員參選人選後辭世！與女兒被發現陳屍租屋處 | 惡保母虐嬰害3月大男嬰腦麻！終身仰賴灌食，父母獲天價賠償",
+      "latestPubTs": 1797595200,
+      "latestPubDate": "2026-12-18",
       "recentPubTimestamps": [
+        1797595200,
         1797508800,
         1797422400,
         1797336000,
@@ -150,8 +151,7 @@
         1797084000,
         1796990400,
         1796904000,
-        1796817600,
-        1796731200
+        1796817600
       ]
     },
     {
