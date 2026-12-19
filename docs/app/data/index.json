@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-18T22:49:51Z",
-  "fetchedTs": 1797634191,
+  "fetchedAt": "2026-12-19T06:14:49Z",
+  "fetchedTs": 1797660889,
   "podcastCount": 8,
   "podcasts": [
     {
@@ -46,12 +46,13 @@
       "fallbackRssUrl": null,
       "artworkUrl": "https://files.soundon.fm/1795766056289-334e79b2-c89d-4a44-bcb4-0ce77a70d99d.jpeg",
       "accentColor": "#2F6B4F",
-      "episodeCount": 336,
-      "latestEpisodeId": "park_taigi_805bfafe5c86",
-      "latestEpisodeTitle": "EP337 啪客在地人：少年入廟埕｜楊庭俊的信仰青春與文化傳承 Feat：少年廟公步步修行 楊庭俊",
-      "latestPubTs": 1797395812,
-      "latestPubDate": "2026-12-16",
+      "episodeCount": 337,
+      "latestEpisodeId": "park_taigi_7d1708724db6",
+      "latestEpisodeTitle": "EP338 啪客在地人：想睡的聲音｜用童話陪伴入眠，傳遞溫情 Feat：想睡的聲音：童話睡前故事Podcast創作者 堯兒爸爸",
+      "latestPubTs": 1797652800,
+      "latestPubDate": "2026-12-19",
       "recentPubTimestamps": [
+        1797652800,
         1797395812,
         1797048000,
         1796788802,
@@ -60,8 +61,7 @@
         1795838400,
         1795579200,
         1795234900,
-        1794631706,
-        1793940073
+        1794631706
       ]
     },
     {
