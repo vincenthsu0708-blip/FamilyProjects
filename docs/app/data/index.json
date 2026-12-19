@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-19T06:14:49Z",
-  "fetchedTs": 1797660889,
+  "fetchedAt": "2026-12-19T13:15:29Z",
+  "fetchedTs": 1797686129,
   "podcastCount": 8,
   "podcasts": [
     {
@@ -136,12 +136,13 @@
       "fallbackRssUrl": null,
       "artworkUrl": "https://files.soundon.fm/1784691221220-f51e465c-156c-44ed-b5d5-331619b43dd5.jpeg",
       "accentColor": "#C46A1D",
-      "episodeCount": 1124,
-      "latestEpisodeId": "smile_taiwanese_e9c08a5ac554",
-      "latestEpisodeTitle": "EP1125-基隆議員參選人選後辭世！與女兒被發現陳屍租屋處 | 惡保母虐嬰害3月大男嬰腦麻！終身仰賴灌食，父母獲天價賠償",
-      "latestPubTs": 1797595200,
-      "latestPubDate": "2026-12-18",
+      "episodeCount": 1125,
+      "latestEpisodeId": "smile_taiwanese_64c4f66be31d",
+      "latestEpisodeTitle": "EP1126-鬼神怕什麼樣的人-上",
+      "latestPubTs": 1797681600,
+      "latestPubDate": "2026-12-19",
       "recentPubTimestamps": [
+        1797681600,
         1797595200,
         1797508800,
         1797422400,
@@ -150,8 +151,7 @@
         1797163200,
         1797084000,
         1796990400,
-        1796904000,
-        1796817600
+        1796904000
       ]
     },
     {
