@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-20T06:23:13Z",
-  "fetchedTs": 1797747793,
+  "fetchedAt": "2026-12-20T13:22:00Z",
+  "fetchedTs": 1797772920,
   "podcastCount": 8,
   "podcasts": [
     {
@@ -136,12 +136,13 @@
       "fallbackRssUrl": null,
       "artworkUrl": "https://files.soundon.fm/1784691221220-f51e465c-156c-44ed-b5d5-331619b43dd5.jpeg",
       "accentColor": "#C46A1D",
-      "episodeCount": 1125,
-      "latestEpisodeId": "smile_taiwanese_64c4f66be31d",
-      "latestEpisodeTitle": "EP1126-鬼神怕什麼樣的人-上",
-      "latestPubTs": 1797681600,
-      "latestPubDate": "2026-12-19",
+      "episodeCount": 1126,
+      "latestEpisodeId": "smile_taiwanese_08b6d33c4858",
+      "latestEpisodeTitle": "EP1127-台語佛典故事【因果報應】",
+      "latestPubTs": 1797768000,
+      "latestPubDate": "2026-12-20",
       "recentPubTimestamps": [
+        1797768000,
         1797681600,
         1797595200,
         1797508800,
@@ -150,8 +151,7 @@
         1797249600,
         1797163200,
         1797084000,
-        1796990400,
-        1796904000
+        1796990400
       ]
     },
     {
@@ -226,12 +226,13 @@
       "fallbackRssUrl": null,
       "artworkUrl": "https://files.soundon.fm/1791373452336-2e5dd1fd-2256-4350-99f6-a85231eccd6e.jpeg",
       "accentColor": "#3C6E67",
-      "episodeCount": 66,
-      "latestEpisodeId": "tsophuann_57833e3fd617",
-      "latestEpisodeTitle": "做伴｜【謝冬雲端聚會】回覆讀者留言之二",
-      "latestPubTs": 1797143454,
-      "latestPubDate": "2026-12-13",
+      "episodeCount": 67,
+      "latestEpisodeId": "tsophuann_2528cf827b31",
+      "latestEpisodeTitle": "做伴｜【謝冬雲端聚會】回覆讀者之三《母語治痛丹》問卷留言",
+      "latestPubTs": 1797748248,
+      "latestPubDate": "2026-12-20",
       "recentPubTimestamps": [
+        1797748248,
         1797143454,
         1796617658,
         1795741201,
@@ -240,8 +241,7 @@
         1795523422,
         1795437032,
         1795350604,
-        1795264201,
-        1795177855
+        1795264201
       ]
     }
   ]
