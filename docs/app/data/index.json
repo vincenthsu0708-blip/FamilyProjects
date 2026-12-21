@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-21T07:17:55Z",
-  "fetchedTs": 1797837475,
+  "fetchedAt": "2026-12-21T21:41:14Z",
+  "fetchedTs": 1797889274,
   "podcastCount": 8,
   "podcasts": [
     {
@@ -136,12 +136,13 @@
       "fallbackRssUrl": null,
       "artworkUrl": "https://files.soundon.fm/1784691221220-f51e465c-156c-44ed-b5d5-331619b43dd5.jpeg",
       "accentColor": "#C46A1D",
-      "episodeCount": 1126,
-      "latestEpisodeId": "smile_taiwanese_08b6d33c4858",
-      "latestEpisodeTitle": "EP1127-台語佛典故事【因果報應】",
-      "latestPubTs": 1797768000,
-      "latestPubDate": "2026-12-20",
+      "episodeCount": 1127,
+      "latestEpisodeId": "smile_taiwanese_6d46fd2e4da8",
+      "latestEpisodeTitle": "EP1128-東京女子遭推落鐵軌事件 | 別人恐懼我貪婪，股神巴菲特的投資金句",
+      "latestPubTs": 1797854400,
+      "latestPubDate": "2026-12-21",
       "recentPubTimestamps": [
+        1797854400,
         1797768000,
         1797681600,
         1797595200,
@@ -150,8 +151,7 @@
         1797336000,
         1797249600,
         1797163200,
-        1797084000,
-        1796990400
+        1797084000
       ]
     },
     {
