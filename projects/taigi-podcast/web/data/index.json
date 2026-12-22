@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-22T07:34:38Z",
-  "fetchedTs": 1797924878,
+  "fetchedAt": "2026-12-22T19:55:42Z",
+  "fetchedTs": 1797969342,
   "podcastCount": 8,
   "podcasts": [
     {
@@ -16,12 +16,13 @@
       "fallbackRssUrl": null,
       "artworkUrl": "https://files.soundon.fm/1787647547246-44baa82f-3ab7-43cd-88ae-ad494d6a9f8c.jpeg",
       "accentColor": "#B8532A",
-      "episodeCount": 127,
-      "latestEpisodeId": "tsengwen_river_drama_381c6637197b",
-      "latestEpisodeTitle": "日本殖民政府共原住民當做野蠻民族，佇博物館公開展示in的人形見本？！│戀戀曾文溪【誰是黃欣】台語文學廣播劇第16集 誰才是野蠻人？—台北博物館裡的震撼教育",
-      "latestPubTs": 1797339600,
-      "latestPubDate": "2026-12-15",
+      "episodeCount": 128,
+      "latestEpisodeId": "tsengwen_river_drama_19f8cb82a08e",
+      "latestEpisodeTitle": "全島大搜捕進前，一陣知識分子煞咧走揣傳說中赤崁樓迵去安平古堡的秘密通道？│戀戀曾文溪【誰是黃欣】台語文學廣播劇第18集 固園裡的孟嘗君——南社的沉浸式沙龍與文化圖騰",
+      "latestPubTs": 1797944400,
+      "latestPubDate": "2026-12-22",
       "recentPubTimestamps": [
+        1797944400,
         1797339600,
         1796130000,
         1795525200,
@@ -30,8 +31,7 @@
         1793759057,
         1793106000,
         1792504573,
-        1791896400,
-        1791291600
+        1791896400
       ]
     },
     {
@@ -136,12 +136,13 @@
       "fallbackRssUrl": null,
       "artworkUrl": "https://files.soundon.fm/1784691221220-f51e465c-156c-44ed-b5d5-331619b43dd5.jpeg",
       "accentColor": "#C46A1D",
-      "episodeCount": 1127,
-      "latestEpisodeId": "smile_taiwanese_6d46fd2e4da8",
-      "latestEpisodeTitle": "EP1128-東京女子遭推落鐵軌事件 | 別人恐懼我貪婪，股神巴菲特的投資金句",
-      "latestPubTs": 1797854400,
-      "latestPubDate": "2026-12-21",
+      "episodeCount": 1128,
+      "latestEpisodeId": "smile_taiwanese_1b3ea7866b3a",
+      "latestEpisodeTitle": "EP1129- 無語的憂傷，活著是最大的意義│巴菲特的人生金句值得省思",
+      "latestPubTs": 1797940800,
+      "latestPubDate": "2026-12-22",
       "recentPubTimestamps": [
+        1797940800,
         1797854400,
         1797768000,
         1797681600,
@@ -150,8 +151,7 @@
         1797422400,
         1797336000,
         1797249600,
-        1797163200,
-        1797084000
+        1797163200
       ]
     },
     {
