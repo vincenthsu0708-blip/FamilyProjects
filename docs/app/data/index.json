@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-23T07:17:06Z",
-  "fetchedTs": 1798010226,
+  "fetchedAt": "2026-12-23T19:37:16Z",
+  "fetchedTs": 1798054636,
   "podcastCount": 8,
   "podcasts": [
     {
@@ -136,12 +136,13 @@
       "fallbackRssUrl": null,
       "artworkUrl": "https://files.soundon.fm/1784691221220-f51e465c-156c-44ed-b5d5-331619b43dd5.jpeg",
       "accentColor": "#C46A1D",
-      "episodeCount": 1128,
-      "latestEpisodeId": "smile_taiwanese_1b3ea7866b3a",
-      "latestEpisodeTitle": "EP1129- 無語的憂傷，活著是最大的意義│巴菲特的人生金句值得省思",
-      "latestPubTs": 1797940800,
-      "latestPubDate": "2026-12-22",
+      "episodeCount": 1129,
+      "latestEpisodeId": "smile_taiwanese_2c970e3b66af",
+      "latestEpisodeTitle": "EP1130-台灣鐵支路簡史 | 回看屏東南州觀光糖廠",
+      "latestPubTs": 1798027200,
+      "latestPubDate": "2026-12-23",
       "recentPubTimestamps": [
+        1798027200,
         1797940800,
         1797854400,
         1797768000,
@@ -150,8 +151,7 @@
         1797508800,
         1797422400,
         1797336000,
-        1797249600,
-        1797163200
+        1797249600
       ]
     },
     {
