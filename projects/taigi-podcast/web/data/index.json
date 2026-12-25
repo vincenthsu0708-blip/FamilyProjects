@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-25T07:41:06Z",
-  "fetchedTs": 1798184466,
+  "fetchedAt": "2026-12-25T19:20:30Z",
+  "fetchedTs": 1798226430,
   "podcastCount": 8,
   "podcasts": [
     {
@@ -136,12 +136,13 @@
       "fallbackRssUrl": null,
       "artworkUrl": "https://files.soundon.fm/1784691221220-f51e465c-156c-44ed-b5d5-331619b43dd5.jpeg",
       "accentColor": "#C46A1D",
-      "episodeCount": 1130,
-      "latestEpisodeId": "smile_taiwanese_5d41f846207b",
-      "latestEpisodeTitle": "EP1131-貧血問題 | 腰痛的原因",
-      "latestPubTs": 1798113600,
-      "latestPubDate": "2026-12-24",
+      "episodeCount": 1131,
+      "latestEpisodeId": "smile_taiwanese_037ce927e13a",
+      "latestEpisodeTitle": "EP1132-新莊建案驚傳重大工安意外！磚牆倒塌活埋工人，釀3死悲劇 | 水里婦闖平交道！遭集集支線列車撞擊身亡",
+      "latestPubTs": 1798200000,
+      "latestPubDate": "2026-12-25",
       "recentPubTimestamps": [
+        1798200000,
         1798113600,
         1798027200,
         1797940800,
@@ -150,8 +151,7 @@
         1797681600,
         1797595200,
         1797508800,
-        1797422400,
-        1797336000
+        1797422400
       ]
     },
     {
