@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-26T07:18:29Z",
-  "fetchedTs": 1798269509,
+  "fetchedAt": "2026-12-26T18:06:38Z",
+  "fetchedTs": 1798308398,
   "podcastCount": 8,
   "podcasts": [
     {
@@ -46,12 +46,13 @@
       "fallbackRssUrl": null,
       "artworkUrl": "https://files.soundon.fm/1795766056289-334e79b2-c89d-4a44-bcb4-0ce77a70d99d.jpeg",
       "accentColor": "#2F6B4F",
-      "episodeCount": 337,
-      "latestEpisodeId": "park_taigi_7d1708724db6",
-      "latestEpisodeTitle": "EP338 啪客在地人：想睡的聲音｜用童話陪伴入眠，傳遞溫情 Feat：想睡的聲音：童話睡前故事Podcast創作者 堯兒爸爸",
-      "latestPubTs": 1797652800,
-      "latestPubDate": "2026-12-19",
+      "episodeCount": 338,
+      "latestEpisodeId": "park_taigi_168c20174d19",
+      "latestEpisodeTitle": "EP339 啪客在地人：台灣傳統宋江陣的青春熱血與世代傳承 Feat：新化大目降囝仔宋江陣總教練林來源、吳建誼老師",
+      "latestPubTs": 1798291800,
+      "latestPubDate": "2026-12-26",
       "recentPubTimestamps": [
+        1798291800,
         1797652800,
         1797395812,
         1797048000,
@@ -60,8 +61,7 @@
         1796186254,
         1795838400,
         1795579200,
-        1795234900,
-        1794631706
+        1795234900
       ]
     },
     {
@@ -136,12 +136,13 @@
       "fallbackRssUrl": null,
       "artworkUrl": "https://files.soundon.fm/1784691221220-f51e465c-156c-44ed-b5d5-331619b43dd5.jpeg",
       "accentColor": "#C46A1D",
-      "episodeCount": 1131,
-      "latestEpisodeId": "smile_taiwanese_037ce927e13a",
-      "latestEpisodeTitle": "EP1132-新莊建案驚傳重大工安意外！磚牆倒塌活埋工人，釀3死悲劇 | 水里婦闖平交道！遭集集支線列車撞擊身亡",
-      "latestPubTs": 1798200000,
-      "latestPubDate": "2026-12-25",
+      "episodeCount": 1132,
+      "latestEpisodeId": "smile_taiwanese_16813eb6738b",
+      "latestEpisodeTitle": "EP1133-鬼神怕什麼樣的人-下",
+      "latestPubTs": 1798286400,
+      "latestPubDate": "2026-12-26",
       "recentPubTimestamps": [
+        1798286400,
         1798200000,
         1798113600,
         1798027200,
@@ -150,8 +151,7 @@
         1797768000,
         1797681600,
         1797595200,
-        1797508800,
-        1797422400
+        1797508800
       ]
     },
     {
