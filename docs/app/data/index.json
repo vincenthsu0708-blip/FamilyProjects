@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-27T22:53:30Z",
-  "fetchedTs": 1798412010,
+  "fetchedAt": "2026-12-28T08:09:43Z",
+  "fetchedTs": 1798445383,
   "podcastCount": 8,
   "podcasts": [
     {
@@ -226,12 +226,13 @@
       "fallbackRssUrl": null,
       "artworkUrl": "https://files.soundon.fm/1791373452336-2e5dd1fd-2256-4350-99f6-a85231eccd6e.jpeg",
       "accentColor": "#3C6E67",
-      "episodeCount": 67,
-      "latestEpisodeId": "tsophuann_2528cf827b31",
-      "latestEpisodeTitle": "做伴｜【謝冬雲端聚會】回覆讀者之三《母語治痛丹》問卷留言",
-      "latestPubTs": 1797748248,
-      "latestPubDate": "2026-12-20",
+      "episodeCount": 68,
+      "latestEpisodeId": "tsophuann_3e25e79634d0",
+      "latestEpisodeTitle": "台語冥想Live版｜【2026年尾回顧+自由書寫】謝冬雲端聚會冥想引導",
+      "latestPubTs": 1798439989,
+      "latestPubDate": "2026-12-28",
       "recentPubTimestamps": [
+        1798439989,
         1797748248,
         1797143454,
         1796617658,
@@ -240,8 +241,7 @@
         1795609847,
         1795523422,
         1795437032,
-        1795350604,
-        1795264201
+        1795350604
       ]
     }
   ]
