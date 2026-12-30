@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-30T07:56:25Z",
-  "fetchedTs": 1798617385,
+  "fetchedAt": "2026-12-30T20:15:55Z",
+  "fetchedTs": 1798661755,
   "podcastCount": 8,
   "podcasts": [
     {
@@ -136,12 +136,13 @@
       "fallbackRssUrl": null,
       "artworkUrl": "https://files.soundon.fm/1784691221220-f51e465c-156c-44ed-b5d5-331619b43dd5.jpeg",
       "accentColor": "#C46A1D",
-      "episodeCount": 1134,
-      "latestEpisodeId": "smile_taiwanese_36da2bcaa2b3",
-      "latestEpisodeTitle": "EP1135 -葡字，除了葡萄還能造麼詞 | 又一好萊屋巨星殞落，盤點今年讓我們懷念的巨星",
-      "latestPubTs": 1798459200,
-      "latestPubDate": "2026-12-28",
+      "episodeCount": 1135,
+      "latestEpisodeId": "smile_taiwanese_bd66de8bd699",
+      "latestEpisodeTitle": "EP1137-雲林箔子港與笨港",
+      "latestPubTs": 1798632000,
+      "latestPubDate": "2026-12-30",
       "recentPubTimestamps": [
+        1798632000,
         1798459200,
         1798372800,
         1798286400,
@@ -150,8 +151,7 @@
         1798027200,
         1797940800,
         1797854400,
-        1797768000,
-        1797681600
+        1797768000
       ]
     },
     {
