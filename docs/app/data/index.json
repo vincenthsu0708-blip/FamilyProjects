@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2027-01-01T08:24:01Z",
-  "fetchedTs": 1798791841,
+  "fetchedAt": "2027-01-01T20:52:42Z",
+  "fetchedTs": 1798836762,
   "podcastCount": 8,
   "podcasts": [
     {
@@ -136,12 +136,13 @@
       "fallbackRssUrl": null,
       "artworkUrl": "https://files.soundon.fm/1784691221220-f51e465c-156c-44ed-b5d5-331619b43dd5.jpeg",
       "accentColor": "#C46A1D",
-      "episodeCount": 1136,
-      "latestEpisodeId": "smile_taiwanese_61a221f57e5f",
-      "latestEpisodeTitle": "EP1138-天氣痛 | 天氣冷小心腸胃感冒",
-      "latestPubTs": 1798718400,
-      "latestPubDate": "2026-12-31",
+      "episodeCount": 1137,
+      "latestEpisodeId": "smile_taiwanese_2c4c091bfd68",
+      "latestEpisodeTitle": "EP1139-新北夫妻墜海失聯11天！磺港漁港尋獲2遺體 | 偷溜出門夾娃娃！6歲童怕挨罵，街頭徘徊",
+      "latestPubTs": 1798804800,
+      "latestPubDate": "2027-01-01",
       "recentPubTimestamps": [
+        1798804800,
         1798718400,
         1798632000,
         1798459200,
@@ -150,8 +151,7 @@
         1798200000,
         1798113600,
         1798027200,
-        1797940800,
-        1797854400
+        1797940800
       ]
     },
     {
