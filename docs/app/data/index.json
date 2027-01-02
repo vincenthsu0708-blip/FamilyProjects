@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2027-01-01T20:52:42Z",
-  "fetchedTs": 1798836762,
+  "fetchedAt": "2027-01-02T07:46:18Z",
+  "fetchedTs": 1798875978,
   "podcastCount": 8,
   "podcasts": [
     {
@@ -46,12 +46,13 @@
       "fallbackRssUrl": null,
       "artworkUrl": "https://files.soundon.fm/1795766056289-334e79b2-c89d-4a44-bcb4-0ce77a70d99d.jpeg",
       "accentColor": "#2F6B4F",
-      "episodeCount": 338,
-      "latestEpisodeId": "park_taigi_168c20174d19",
-      "latestEpisodeTitle": "EP339 啪客在地人：台灣傳統宋江陣的青春熱血與世代傳承 Feat：新化大目降囝仔宋江陣總教練林來源、吳建誼老師",
-      "latestPubTs": 1798291800,
-      "latestPubDate": "2026-12-26",
+      "episodeCount": 339,
+      "latestEpisodeId": "park_taigi_3222613994e1",
+      "latestEpisodeTitle": "EP340 啪客在地人：南方酒館用音樂點亮府城的藝術風景 Feat：南方酒館主理人—古禹澤",
+      "latestPubTs": 1798862400,
+      "latestPubDate": "2027-01-02",
       "recentPubTimestamps": [
+        1798862400,
         1798291800,
         1797652800,
         1797395812,
@@ -60,8 +61,7 @@
         1796443200,
         1796186254,
         1795838400,
-        1795579200,
-        1795234900
+        1795579200
       ]
     },
     {
